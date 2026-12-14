@@ -302,7 +302,7 @@
           <div class="gallery-slide" data-room="am_ess"><img src="images/esszimmer.jpg" width="1350" height="1800" alt="Esszimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_1">Esszimmer</div></div>
           <div class="gallery-slide" data-room="am_wohn"><img src="images/wohnzimmer.jpg" width="1800" height="1350" alt="Wohnzimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_2">Wohnzimmer</div></div>
           <div class="gallery-slide" data-room="am_kueche"><img src="images/kueche.jpg" width="1350" height="1800" alt="Küche" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_3">Küche</div></div>
-          <div class="gallery-slide" data-room="am_wohn"><img src="images/schlafbereich-wohnzimmer.jpg" width="1800" height="1350" alt="Schlafbereich Wohnzimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_4">Schlafbereich Wohnzimmer</div></div>
+          <div class="gallery-slide" data-room="am_wschlaf"><img src="images/schlafbereich-wohnzimmer.jpg" width="1800" height="1350" alt="Schlafbereich Wohnzimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_4">Schlafbereich Wohnzimmer</div></div>
           <div class="gallery-slide" data-room="am_schlaf"><img src="images/schlafzimmer.jpg" width="1800" height="1350" alt="Schlafzimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_5">Schlafzimmer</div></div>
           <div class="gallery-slide" data-room="am_bad"><img src="images/badezimmer-1.jpg" width="1350" height="1800" alt="Badezimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_6">Badezimmer</div></div>
           <div class="gallery-slide" data-room="am_bad"><img src="images/badezimmer-2.jpg" width="1350" height="1800" alt="Badezimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_7">Badezimmer</div></div>
@@ -315,14 +315,19 @@
         <div class="am-room" data-room="am_wohn" hidden>
         <h4 data-i18n="am_wohn">Wohnzimmer</h4>
         <ul class="am-grid">
-            <li class="am-item"><span data-i18n="am_w_betten">2 Einzelbetten</span></li>
             <li class="am-item"><span data-i18n="am_w_wlan">WLAN</span></li>
             <li class="am-item"><span data-i18n="am_w_tv">Fernseher</span></li>
-            <li class="am-item"><span data-i18n="am_w_bettwaesche">Bettwäsche</span></li>
-            <li class="am-item"><span data-i18n="am_w_verdunkelung">Fensterverdunklung</span></li>
             <li class="am-item"><span data-i18n="am_w_buecher">Bücher und Lesematerial</span></li>
             <li class="am-item"><span data-i18n="am_w_kinder">Kinderbücher und Spielzeug</span></li>
             <li class="am-item"><span data-i18n="am_w_spiele">Brettspiele</span></li>
+        </ul>
+        </div>
+        <div class="am-room" data-room="am_wschlaf" hidden>
+        <h4 data-i18n="am_wschlaf">Schlafbereich im Wohnzimmer</h4>
+        <ul class="am-grid">
+            <li class="am-item"><span data-i18n="am_w_betten">2 Einzelbetten</span></li>
+            <li class="am-item"><span data-i18n="am_w_bettwaesche">Bettwäsche</span></li>
+            <li class="am-item"><span data-i18n="am_w_verdunkelung">Fensterverdunklung</span></li>
         </ul>
         </div>
         <div class="am-room" data-room="am_kueche" hidden>
@@ -380,6 +385,7 @@
             <li class="am-item"><span data-i18n="am_b_conditioner">Conditioner</span></li>
             <li class="am-item"><span data-i18n="am_b_waescheständer">Kleiner Wäscheständer</span></li>
             <li class="am-item"><span data-i18n="am_b_buegeleisen">Bügeleisen</span></li>
+            <li class="am-item"><span data-i18n="am_b_buegelbrett">Kleines Bügelbrett</span></li>
         </ul>
         </div>
         <div class="am-room" data-room="am_aussen" hidden>
@@ -825,6 +831,7 @@
       s3_fl_bus:"Bus connection", s3_ph_bus:"Line 8 to Wolbeck Schulzentrum",
       am_title:"Amenities",
       am_wohn:"Living room",
+      am_wschlaf:"Sleeping area in the living room",
       am_w_betten:"2 single beds",
       am_w_wlan:"Wi-Fi",
       am_w_tv:"TV",
@@ -874,6 +881,7 @@
       am_b_conditioner:"Conditioner",
       am_b_waescheständer:"Small drying rack",
       am_b_buegeleisen:"Iron",
+      am_b_buegelbrett:"Small ironing board",
       am_aussen:"Outdoors",
       am_a_moebel:"Garden furniture",
       am_a_grill:"BBQ grill",
@@ -979,6 +987,7 @@
       s3_fl_bus:"Busverbinding", s3_ph_bus:"Lijn 8 tot Wolbeck Schulzentrum",
       am_title:"Voorzieningen",
       am_wohn:"Woonkamer",
+      am_wschlaf:"Slaapgedeelte in de woonkamer",
       am_w_betten:"2 eenpersoonsbedden",
       am_w_wlan:"Wifi",
       am_w_tv:"Televisie",
@@ -1028,6 +1037,7 @@
       am_b_conditioner:"Conditioner",
       am_b_waescheständer:"Klein wasrek",
       am_b_buegeleisen:"Strijkijzer",
+      am_b_buegelbrett:"Klein strijkplank",
       am_aussen:"Buitenruimte",
       am_a_moebel:"Tuinmeubilair",
       am_a_grill:"Barbecue",
