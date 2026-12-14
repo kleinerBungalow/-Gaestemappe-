@@ -76,8 +76,7 @@
   .amenities h3{margin-bottom:.2em;}
   .amenities h4{margin-top:14px !important;font-family:'Fraunces',serif; font-weight:600; font-size:1.02rem; color:var(--forest-deep); margin:20px 0 10px;}
   .am-grid{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
-  .am-item{display:inline-flex; align-items:center; gap:8px; padding:6px 14px 6px 7px; border:1px solid var(--line); border-radius:999px; background:#fff; font-size:.88rem; line-height:1.25;}
-  .am-ic{flex:0 0 26px; height:26px; border-radius:50%; background:var(--sand); display:inline-flex; align-items:center; justify-content:center; font-size:.85rem; line-height:1;}
+  .am-item{display:inline-flex; align-items:center; gap:8px; padding:7px 15px; border:1px solid var(--line); border-radius:999px; background:#fff; font-size:.88rem; line-height:1.25;}
   .amenities[hidden],.am-room[hidden]{display:none;}
   .gallery-dots{display:flex; justify-content:center; gap:6px; margin-top:10px;}
   .gallery-dot{width:6px; height:6px; border-radius:50%; background:var(--line); transition:background .2s;}
@@ -318,78 +317,79 @@
         <div class="am-room" data-room="am_wohn" hidden>
         <h4 data-i18n="am_wohn">Wohnzimmer</h4>
         <ul class="am-grid">
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🛏️</span><span data-i18n="am_w_betten">2 Einzelbetten</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">📶</span><span data-i18n="am_w_wlan">WLAN</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">📺</span><span data-i18n="am_w_tv">Fernseher</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧺</span><span data-i18n="am_w_bettwaesche">Bettwäsche</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🌙</span><span data-i18n="am_w_verdunkelung">Fensterverdunklung</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">📚</span><span data-i18n="am_w_buecher">Bücher und Lesematerial</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧸</span><span data-i18n="am_w_kinder">Kinderbücher und Spielzeug</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🎲</span><span data-i18n="am_w_spiele">Brettspiele</span></li>
+            <li class="am-item"><span data-i18n="am_w_betten">2 Einzelbetten</span></li>
+            <li class="am-item"><span data-i18n="am_w_wlan">WLAN</span></li>
+            <li class="am-item"><span data-i18n="am_w_tv">Fernseher</span></li>
+            <li class="am-item"><span data-i18n="am_w_bettwaesche">Bettwäsche</span></li>
+            <li class="am-item"><span data-i18n="am_w_verdunkelung">Fensterverdunklung</span></li>
+            <li class="am-item"><span data-i18n="am_w_buecher">Bücher und Lesematerial</span></li>
+            <li class="am-item"><span data-i18n="am_w_kinder">Kinderbücher und Spielzeug</span></li>
+            <li class="am-item"><span data-i18n="am_w_spiele">Brettspiele</span></li>
         </ul>
         </div>
         <div class="am-room" data-room="am_kueche" hidden>
         <h4 data-i18n="am_kueche">Voll ausgestattete Küche</h4>
         <ul class="am-grid">
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🍽️</span><span data-i18n="am_k_gsp">Geschirrspüler</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">☕</span><span data-i18n="am_k_kaffeem">Kaffeemaschine</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">♨️</span><span data-i18n="am_k_backofen">Backofen</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">📡</span><span data-i18n="am_k_mikro">Mikrowelle</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🫖</span><span data-i18n="am_k_wasserk">Wasserkocher</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🥄</span><span data-i18n="am_k_geschirr">Geschirr und Besteck</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🍳</span><span data-i18n="am_k_herd">Herd</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧂</span><span data-i18n="am_k_kochen">Grundausstattung zum Kochen</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🍪</span><span data-i18n="am_k_backblech">Backblech</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🍞</span><span data-i18n="am_k_toaster">Toaster</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🫘</span><span data-i18n="am_k_kaffee">Kaffee</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🍷</span><span data-i18n="am_k_wein">Weingläser</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🥣</span><span data-i18n="am_k_kindergeschirr">Kindergeschirr</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧽</span><span data-i18n="am_k_reinigung">Reinigungsprodukte</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🫧</span><span data-i18n="am_k_spuelmittel">Spülmittel</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧴</span><span data-i18n="am_k_gspmittel">Spülmaschinenpulver</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🩹</span><span data-i18n="am_k_erstehilfe">Erste-Hilfe-Set</span></li>
+            <li class="am-item"><span data-i18n="am_k_gsp">Geschirrspüler</span></li>
+            <li class="am-item"><span data-i18n="am_k_kaffeem">Kaffeemaschine</span></li>
+            <li class="am-item"><span data-i18n="am_k_backofen">Backofen</span></li>
+            <li class="am-item"><span data-i18n="am_k_mikro">Mikrowelle</span></li>
+            <li class="am-item"><span data-i18n="am_k_wasserk">Wasserkocher</span></li>
+            <li class="am-item"><span data-i18n="am_k_geschirr">Geschirr und Besteck</span></li>
+            <li class="am-item"><span data-i18n="am_k_herd">Herd</span></li>
+            <li class="am-item"><span data-i18n="am_k_kochen">Grundausstattung zum Kochen</span></li>
+            <li class="am-item"><span data-i18n="am_k_backblech">Backblech</span></li>
+            <li class="am-item"><span data-i18n="am_k_toaster">Toaster</span></li>
+            <li class="am-item"><span data-i18n="am_k_mixer">Mixer</span></li>
+            <li class="am-item"><span data-i18n="am_k_kaffee">Kaffee</span></li>
+            <li class="am-item"><span data-i18n="am_k_wein">Weingläser</span></li>
+            <li class="am-item"><span data-i18n="am_k_kindergeschirr">Kindergeschirr</span></li>
+            <li class="am-item"><span data-i18n="am_k_reinigung">Reinigungsprodukte</span></li>
+            <li class="am-item"><span data-i18n="am_k_spuelmittel">Spülmittel</span></li>
+            <li class="am-item"><span data-i18n="am_k_gspmittel">Spülmaschinenpulver</span></li>
+            <li class="am-item"><span data-i18n="am_k_erstehilfe">Erste-Hilfe-Set</span></li>
         </ul>
         </div>
         <div class="am-room" data-room="am_ess" hidden>
         <h4 data-i18n="am_ess">Essbereich</h4>
         <ul class="am-grid">
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🪑</span><span data-i18n="am_e_tisch">Esstisch</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">👶</span><span data-i18n="am_e_hochstuhl">Hochstuhl</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧊</span><span data-i18n="am_e_kuehl">Kühlschrank</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">❄️</span><span data-i18n="am_e_gefrier">Gefrierschrank</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🔊</span><span data-i18n="am_e_sound">Soundsystem</span></li>
+            <li class="am-item"><span data-i18n="am_e_tisch">Esstisch</span></li>
+            <li class="am-item"><span data-i18n="am_e_hochstuhl">Hochstuhl</span></li>
+            <li class="am-item"><span data-i18n="am_e_kuehl">Kühlschrank</span></li>
+            <li class="am-item"><span data-i18n="am_e_gefrier">Gefrierschrank</span></li>
+            <li class="am-item"><span data-i18n="am_e_sound">Soundsystem</span></li>
         </ul>
         </div>
         <div class="am-room" data-room="am_schlaf" hidden>
         <h4 data-i18n="am_schlaf">Schlafzimmer</h4>
         <ul class="am-grid">
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🛏️</span><span data-i18n="am_s_betten">2 Einzelbetten</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🍼</span><span data-i18n="am_s_reisebett">Reisebett für Kinder (auf Anfrage)</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🌙</span><span data-i18n="am_s_verdunkelung">Fensterverdunklung</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧺</span><span data-i18n="am_s_bettwaesche">Bettwäsche</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">💻</span><span data-i18n="am_s_arbeit">Arbeitsplatz</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🛋️</span><span data-i18n="am_s_kissen">Zusätzliche Kissen</span></li>
+            <li class="am-item"><span data-i18n="am_s_betten">2 Einzelbetten</span></li>
+            <li class="am-item"><span data-i18n="am_s_reisebett">Reisebett für Kinder (auf Anfrage)</span></li>
+            <li class="am-item"><span data-i18n="am_s_verdunkelung">Fensterverdunklung</span></li>
+            <li class="am-item"><span data-i18n="am_s_bettwaesche">Bettwäsche</span></li>
+            <li class="am-item"><span data-i18n="am_s_arbeit">Arbeitsplatz</span></li>
+            <li class="am-item"><span data-i18n="am_s_kissen">Zusätzliche Kissen</span></li>
         </ul>
         </div>
         <div class="am-room" data-room="am_bad" hidden>
         <h4 data-i18n="am_bad">Badezimmer</h4>
         <ul class="am-grid">
-            <li class="am-item"><span class="am-ic" aria-hidden="true">💨</span><span data-i18n="am_b_foehn">Föhn</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧼</span><span data-i18n="am_b_seife">Seife</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🚿</span><span data-i18n="am_b_duschgel">Duschgel</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧴</span><span data-i18n="am_b_shampoo">Shampoo</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧴</span><span data-i18n="am_b_conditioner">Conditioner</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">👚</span><span data-i18n="am_b_waescheständer">Kleiner Wäscheständer</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">♨️</span><span data-i18n="am_b_buegeleisen">Bügeleisen</span></li>
+            <li class="am-item"><span data-i18n="am_b_foehn">Föhn</span></li>
+            <li class="am-item"><span data-i18n="am_b_seife">Seife</span></li>
+            <li class="am-item"><span data-i18n="am_b_duschgel">Duschgel</span></li>
+            <li class="am-item"><span data-i18n="am_b_shampoo">Shampoo</span></li>
+            <li class="am-item"><span data-i18n="am_b_conditioner">Conditioner</span></li>
+            <li class="am-item"><span data-i18n="am_b_waescheständer">Kleiner Wäscheständer</span></li>
+            <li class="am-item"><span data-i18n="am_b_buegeleisen">Bügeleisen</span></li>
         </ul>
         </div>
         <div class="am-room" data-room="am_aussen" hidden>
         <h4 data-i18n="am_aussen">Außenbereich</h4>
         <ul class="am-grid">
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🌿</span><span data-i18n="am_a_moebel">Gartenmöbel</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🔥</span><span data-i18n="am_a_grill">Grill</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🍴</span><span data-i18n="am_a_essen">Essbereich im Freien</span></li>
-            <li class="am-item"><span class="am-ic" aria-hidden="true">🧳</span><span data-i18n="am_a_gepaeck">Gepäck kann abgestellt werden</span></li>
+            <li class="am-item"><span data-i18n="am_a_moebel">Gartenmöbel</span></li>
+            <li class="am-item"><span data-i18n="am_a_grill">Grill</span></li>
+            <li class="am-item"><span data-i18n="am_a_essen">Essbereich im Freien</span></li>
+            <li class="am-item"><span data-i18n="am_a_gepaeck">Gepäck kann abgestellt werden</span></li>
         </ul>
         </div>
       </div>
@@ -607,6 +607,7 @@
       </div>
       <div class="activity-panel" id="radfahrer">
         <ul>
+          <li><a href="https://www.muenster.org/wolbeckentdecken/wp-content/uploads/2018/07/10.-Radregion-um-Wolbeck.pdf" target="_blank" rel="noopener">Radregion um Wolbeck (PDF)</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/radtouren-bis-35-km" target="_blank" rel="noopener">Radtouren bis 35 km ab Münster</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/fahrradverleih" target="_blank" rel="noopener">Fahrradverleih &amp; Radstationen in Münster</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt" target="_blank" rel="noopener">Fahrradstadt | Stadt Münster</a></li>
@@ -846,6 +847,7 @@
       am_k_kochen:"Basic cooking equipment",
       am_k_backblech:"Baking tray",
       am_k_toaster:"Toaster",
+      am_k_mixer:"Mixer",
       am_k_kaffee:"Coffee",
       am_k_wein:"Wine glasses",
       am_k_kindergeschirr:"Children’s tableware",
@@ -1000,6 +1002,7 @@
       am_k_kochen:"Basisuitrusting om te koken",
       am_k_backblech:"Bakplaat",
       am_k_toaster:"Broodrooster",
+      am_k_mixer:"Mixer",
       am_k_kaffee:"Koffie",
       am_k_wein:"Wijnglazen",
       am_k_kindergeschirr:"Kinderservies",
