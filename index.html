@@ -275,6 +275,12 @@
   .fact-list small{display:block; font-weight:400; color:#7a7f6c; font-size:.8rem;}
 
   .season{margin:18px 0 0;}
+  .phase-intro{margin:14px 0 0; color:#3a4033; font-size:1rem;}
+  .poi-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+  .poi-chip{font:inherit; font-size:.82rem; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--forest-deep); border-radius:999px; padding:6px 13px;}
+  .poi-chip:hover{border-color:var(--ochre);}
+  .poi-chip.active{background:var(--ochre); border-color:var(--ochre); color:#fff;}
+  .more-inspo{margin-top:16px !important; font-size:.9rem;}
 
   .sos{position:fixed; left:16px; bottom:16px; z-index:55; display:inline-flex; gap:6px; align-items:center;
     background:#a8322a; color:#fff; text-decoration:none; font-size:.85rem; font-weight:600;
@@ -361,6 +367,22 @@
         <li><span data-i18n="s1_fl_oepnv">Anreise mit ÖPNV</span><span data-i18n="s1_ph_oepnv">Linie 8 bis Wolbeck Schulzentrum</span></li>
         <li><span data-i18n="s1_fl_code">Zugangscode / Schlüsselbox</span><span data-i18n="s1_ph_code">Der Pin wird am Abend vor der Anreise übermittelt.</span></li>
         <li><span data-i18n="s1_fl_checkin">Check-in</span><span data-i18n="s1_ph_checkin">ab 16:00 Uhr</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step" id="mobilitaet">
+    <div class="step-num" aria-hidden="true">🚌</div>
+    <div class="step-body">
+      <h2 data-i18n="s3_title">Mobilität (Busverbindung, Fahrradverleih, Parkmöglichkeit)</h2>
+      <p data-i18n="s3_intro">So kommst du während deines Aufenthalts bequem von A nach B:</p>
+      <ul class="fact-list">
+        <li><span data-i18n="s3_fl_bus">Busverbindung</span><span><a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0007_afp_WOSZ_02_8_H.pdf" target="_blank" rel="noopener">Linie 8 Richtung Innenstadt</a> · <a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0028_afp_HBF_C2_8_R.pdf" target="_blank" rel="noopener">Linie 8 Richtung Wolbeck</a></span></li>
+        <li><span data-i18n="s3_fl_nachtbus">Nachtbus</span><span><a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0026_afp_WOSZ_02_N85_H.pdf" target="_blank" rel="noopener">Linie N85 Richtung Innenstadt</a> · <a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0031_afp_BLT_A_N85_R.pdf" target="_blank" rel="noopener">Linie N85 Richtung Wolbeck</a><br><span class="nb-hint" data-i18n="s3_nachtbus_hint">Aussteigen an „Wolbeck Schulzentrum“ oder „Von-Holte-Str.“ – je nach Route wird die eine oder die andere Haltestelle angefahren.</span></span></li>
+        <li><span data-i18n="s3_fl_haltestelle">Nächste Bushaltestelle</span><span><a href="https://www.google.com/maps/search/?api=1&query=51.9161,7.7176" target="_blank" rel="noopener">Wolbeck Schulzentrum</a></span></li>
+        <li><span data-i18n="s3_fl_rad">Fahrradverleih</span><span><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/fahrradverleih" target="_blank" rel="noopener">Fahrradverleih-Stationen in Münster</a></span></li>
+        <li><span data-i18n="s3_fl_park">Parkmöglichkeit</span><span><a href="https://www.stadt-muenster.de/rathaus/smartes-muenster/parkleitsystem" target="_blank" rel="noopener">Parkmöglichkeiten in Münster</a></span></li>
+        <li><span data-i18n="s3_fl_taxi">Taxi / Fahrdienst</span><span data-i18n="s3_ph_taxi">0251 60011</span></li>
       </ul>
     </div>
   </div>
@@ -579,99 +601,6 @@
     </div>
   </div>
 
-  <div class="phase" id="entdecken"><span class="phase-label" data-i18n="ph_entdecken">Entdecken</span></div>
-
-  <!-- Diesen Kasten je nach Jahreszeit austauschen -->
-  <div class="note-box season" data-i18n="season_text"><strong>Gerade aktuell:</strong> Im Advent locken Münsters Weihnachtsmärkte rund um Lambertikirche, Rathaus-Innenhof und Kiepenkerl. Termine findest du im <a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener">Veranstaltungskalender</a>.</div>
-
-  <div class="step" id="karte">
-    <div class="step-num" aria-hidden="true">🗺️</div>
-    <div class="step-body">
-      <h2 data-i18n="s10_title">Interaktive Karte mit Empfehlungen</h2>
-      <p data-i18n="s10_intro">Zoome und verschiebe die Karte, um unsere Lieblingsorte in der Umgebung zu entdecken. Ein Klick auf einen Punkt zeigt weitere Infos.</p>
-      <div id="map"></div>
-      <ul class="map-legend">
-        <li><span class="dot"></span><span><strong>Kleiner Bungalow</strong> – <span data-i18n="poi_bungalow_desc">Dein Zuhause auf Zeit</span></span></li>
-        <li><span class="dot"></span><span><strong>Wolbecker Tiergarten</strong> – <span data-i18n="poi_tiergarten_desc">Naherholungsgebiet mit Wegen entlang der Angel</span> – <a href="https://www.wolbeck-muenster.de/wolbeck/natur-in-wolbeck/tiergarten-wolbeck/" target="_blank" rel="noopener">Website</a></span></li>
-        <li><span class="dot"></span><span><strong>Aasee</strong> – <span data-i18n="poi_aasee_desc">Münsters beliebter Freizeitsee mit Uferpromenade zum Spazieren, mit schönem Spielplatz und dem Restaurant Moro</span> – <a href="https://www.stadt-muenster.de/tourismus/sehenswertes/aasee" target="_blank" rel="noopener">Website</a></span></li>
-        <li><span class="dot"></span><span><strong>Stadthafen &amp; Kreativkai</strong> – <span data-i18n="poi_hafen_desc">Hafenviertel mit Cafés, Bars und Wasserblick</span> – <a href="https://www.stadt-muenster.de/tourismus/sehenswertes/hafen.html" target="_blank" rel="noopener">Website</a></span></li>
-        <li><span class="dot"></span><span><strong>Münster Altstadt &amp; Dom</strong> – <span data-i18n="poi_dom_desc">Münsters historische Altstadt &amp; Dom</span> – <a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt" target="_blank" rel="noopener">Website</a></span></li>
-        <li><span class="dot"></span><span><strong>Domplatz &amp; Wochenmarkt</strong> – <span data-i18n="poi_domplatz_desc">Historischer Platz am Dom mit Wochenmarkt (Mi &amp; Sa)</span> – <a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt" target="_blank" rel="noopener">Website</a> · <a href="https://www.stadt-muenster.de/maerkte/wochenmaerkte-in-muenster" target="_blank" rel="noopener">Wochenmarkt</a></span></li>
-        <li><span class="dot"></span><span><strong>Homebeis</strong> – <span data-i18n="poi_homebeis_desc">Laden mit Produkten und Geschenken aus Münster und dem Münsterland</span> – <a href="https://www.google.com/maps/search/?api=1&query=Homebeis+Aegidiistra%C3%9Fe+2+M%C3%BCnster" target="_blank" rel="noopener">Karte</a></span></li>
-        <li><span class="dot"></span><span><strong>1648 Café &amp; Lounge</strong> – <span data-i18n="poi_1648_desc">Café im 11. und 12. Stock des Stadthauses mit Rundumblick über die Altstadt</span> – <a href="https://www.stadt-muenster.de/en/tourismus/city-of-conferences/conference-locations/exceptional-locations/1648" target="_blank" rel="noopener">Website</a></span></li>
-        <li><span class="dot"></span><span><strong>Landgasthof Pleistermühle</strong> – <span data-i18n="poi_pleistermuehle_desc">Idyllischer Landgasthof mit Biergarten &amp; Kanustation an der Werse</span> – <a href="https://www.pleistermuehle.de/" target="_blank" rel="noopener">Website</a></span></li>
-        <li><span class="dot"></span><span><strong>WerseWerk</strong> – <span data-i18n="poi_wersewerk_desc">Gastronomie mit Kanuverleih direkt an der Werse in Angelmodde</span> – <a href="https://wersewerk.de/" target="_blank" rel="noopener">Website</a></span></li>
-        <li><span class="dot"></span><span><strong>Telgte</strong> – <span data-i18n="poi_telgte_desc">Wallfahrtsstadt an der Ems mit historischer Altstadt</span> – <a href="https://www.muensterland.com/tourismus/orte-muensterland/orte-staedte-im-muensterland/telgte-tourismus/" target="_blank" rel="noopener">Website</a></span></li>
-      </ul>
-      <p data-i18n="s10_wolbeck">Der Kleine Bungalow liegt im historischen Stadtteil Wolbeck mit ländlichem Charme – bekannt für den Drostenhof, den Wald „Wolbecker Tiergarten", traditionelle Gastronomie sowie zahlreiche Rad- und Wanderwege entlang der Werse und durch das Münsterland. Gleichzeitig bist du in 20&nbsp;Minuten in der Münsteraner Innenstadt.</p>
-      <p class="placeholder" data-i18n="s10_note" style="margin-top:12px; font-size:.85rem;">Tipp: Auf dem Smartphone lässt sich die Karte mit zwei Fingern zoomen.</p>
-    </div>
-  </div>
-
-  <div class="step" id="ausfluege">
-    <div class="step-num" aria-hidden="true">🌳</div>
-    <div class="step-body">
-      <h2 data-i18n="s11_title">Ausflugstipps in der Umgebung</h2>
-      <p data-i18n="s11_intro">Die berühmte „100-Schlösser-Route" führt nur 100&nbsp;Meter am Bungalow vorbei – hier ein paar Ideen für jeden Geschmack. Noch mehr Inspiration liefert das offizielle <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener" data-i18n="s11_explore_link">Explore-Münster-Magazin mit 75 Münster-Tipps</a>. Erkunde auch das <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener" data-i18n="s11_muensterland_link">Münsterland mit all seinen Ausflugszielen</a>.</p>
-      <div class="tag-row" id="tagRow">
-        <button class="tag-btn active" data-target="familien" data-i18n="tag_familien">Familie</button>
-        <button class="tag-btn" data-target="natur" data-i18n="tag_natur">Natur &amp; Rad</button>
-        <button class="tag-btn" data-target="wasser" data-i18n="tag_wasser">Wasser</button>
-        <button class="tag-btn" data-target="entspannung" data-i18n="tag_entspannung">Entspannung</button>
-        <button class="tag-btn" data-target="kultur" data-i18n="tag_kultur">Kultur</button>
-      </div>
-      <div class="activity-panel active" id="familien">
-        <ul>
-          <li><a href="https://www.wolbeck-muenster.de/wolbeck/natur-in-wolbeck/tiergarten-wolbeck/" target="_blank" rel="noopener">Wolbecker Tiergarten – direkt vor der Tür</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/aasee/allwetterzoo" target="_blank" rel="noopener">Allwetterzoo Münster</a></li>
-          <li><a href="https://ninfly.de/" target="_blank" rel="noopener">Ninfly – Trampolinpark, Ninja Sports Arena &amp; Motorikspielplatz</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/aasee/planetarium" target="_blank" rel="noopener">LWL-Museum für Naturkunde mit Planetarium</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&query=Spielplatz+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Spielplätze in der Umgebung (Wolbeck)</a></li>
-          <li><a href="https://www.instagram.com/muenster4kids/" target="_blank" rel="noopener">@muenster4kids – Ausflugsziele, Familienabenteuer, Events &amp; mehr für Familien</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="natur">
-        <ul>
-          <li><a href="https://www.nabu-muensterland.de/wp-content/uploads/2025/01/Wolbecker-Tiergarten.pdf" target="_blank" rel="noopener">Naturführer Wolbecker Tiergarten (NABU)</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt/botanischer-garten" target="_blank" rel="noopener">Botanischer Garten am Schloss</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt/promenade" target="_blank" rel="noopener">Spaziergang auf der Promenade</a></li>
-          <li><a href="https://www.stadt-muenster.de/fileadmin/user_upload/stadt-muenster/80_tourismus/pdf/wanderungen_stadtgebiet_muenster.pdf" target="_blank" rel="noopener">Wanderkarte: Besondere Wanderungen durch Münster</a></li>
-          <li><a href="https://www.muensterland.com/tourismus/themen/aktiv-region-muensterland/wandern-muensterland/" target="_blank" rel="noopener">Wandern im Münsterland</a></li>
-          <li><a href="https://www.muenster.org/wolbeckentdecken/wp-content/uploads/2018/07/10.-Radregion-um-Wolbeck.pdf" target="_blank" rel="noopener">Radregion um Wolbeck (PDF)</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/radtouren-bis-35-km" target="_blank" rel="noopener">Radtouren bis 35 km ab Münster</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/fahrradverleih" target="_blank" rel="noopener">Fahrradverleih &amp; Radstationen in Münster</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="wasser">
-        <ul>
-          <li><a href="https://wersewerk.de/" target="_blank" rel="noopener">WerseWerk – Kanuverleih in Angelmodde</a></li>
-          <li><a href="https://www.pleistermuehle.de/" target="_blank" rel="noopener">Landgasthof Pleistermühle – Terrasse &amp; Kanustation an der Werse</a></li>
-          <li><a href="https://bootsverleih.overschmidt.de/" target="_blank" rel="noopener">Bootsverleih Aasee</a></li>
-          <li><a href="https://www.stadt-muenster.de/sportamt/baeder" target="_blank" rel="noopener">Schwimmbäder in Münster</a></li>
-          <li><a href="https://www.gemeindewerke-everswinkel.de/de/vitus-bad/" target="_blank" rel="noopener">Vitus-Bad Everswinkel</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="entspannung">
-        <ul>
-          <li><a href="https://carpesol.de/" target="_blank" rel="noopener">Carpesol Spa Therme Bad Rothenfelde</a></li>
-          <li><a href="https://www.stadtwerke-osnabrueck.de/nettebad" target="_blank" rel="noopener">Nettebad Osnabrück</a></li>
-          <li><a href="https://mywellness.de/standorte/muenster-mauritz/" target="_blank" rel="noopener">MyWellness Münster – private Spa-Suiten</a></li>
-          <li><a href="https://www.muensterland.com/en/tourism/i-am/mitten-im-leben/wellness-in-muensterland/" target="_blank" rel="noopener">Wellness im Münsterland – Zeit zu zweit</a></li>
-          <li><a href="https://kiepe-wolbeck.de/" target="_blank" rel="noopener">Die Kiepe in Wolbeck – Gaststätte</a></li>
-          <li><a href="https://www.muenster-geht-aus.de/essen-gehen/restaurant.html" target="_blank" rel="noopener">Restaurantübersicht auf Münster geht aus</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="kultur">
-        <ul>
-          <li><a href="https://www.stadt-muenster.de/tourismus/kunst-kultur" target="_blank" rel="noopener">Kunst &amp; Kultur in Münster</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/kunst-kultur/museen" target="_blank" rel="noopener">Museen in Münster</a></li>
-          <li><a href="https://www.muenster.org/wolbeckentdecken/" target="_blank" rel="noopener">Wolbeck entdecken – Drostenhof &amp; historischer Ortskern</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener">Veranstaltungskalender Münster Marketing</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
   <div class="step" id="einkaufen">
     <div class="step-num" aria-hidden="true">🛒</div>
     <div class="step-body">
@@ -687,21 +616,89 @@
     </div>
   </div>
 
-  <div class="step" id="mobilitaet">
-    <div class="step-num" aria-hidden="true">🚌</div>
+  <div class="phase" id="entdecken"><span class="phase-label" data-i18n="ph_entdecken">Entdecken</span></div>
+  <p class="phase-intro" data-i18n="s10_wolbeck">Der Kleine Bungalow liegt im historischen Stadtteil Wolbeck mit ländlichem Charme – bekannt für den Drostenhof, den Wald „Wolbecker Tiergarten", traditionelle Gastronomie sowie zahlreiche Rad- und Wanderwege entlang der Werse und durch das Münsterland. Gleichzeitig bist du in 20&nbsp;Minuten in der Münsteraner Innenstadt.</p>
+
+  <!-- Diesen Kasten je nach Jahreszeit austauschen -->
+  <div class="note-box season" data-i18n="season_text"><strong>Gerade aktuell:</strong> Im Advent locken Münsters Weihnachtsmärkte rund um Lambertikirche, Rathaus-Innenhof und Kiepenkerl. Alle Infos, Standorte und Öffnungszeiten findest du auf der <a href="https://www.stadt-muenster.de/weihnachten/startseite" target="_blank" rel="noopener">Weihnachtsmarkt-Seite der Stadt Münster</a>.</div>
+
+  <div class="step" id="karte">
+    <div class="step-num" aria-hidden="true">🗺️</div>
     <div class="step-body">
-      <h2 data-i18n="s3_title">Mobilität (Busverbindung, Fahrradverleih, Parkmöglichkeit)</h2>
-      <p data-i18n="s3_intro">So kommst du während deines Aufenthalts bequem von A nach B:</p>
-      <ul class="fact-list">
-        <li><span data-i18n="s3_fl_bus">Busverbindung</span><span><a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0007_afp_WOSZ_02_8_H.pdf" target="_blank" rel="noopener">Linie 8 Richtung Innenstadt</a> · <a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0028_afp_HBF_C2_8_R.pdf" target="_blank" rel="noopener">Linie 8 Richtung Wolbeck</a></span></li>
-        <li><span data-i18n="s3_fl_nachtbus">Nachtbus</span><span><a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0026_afp_WOSZ_02_N85_H.pdf" target="_blank" rel="noopener">Linie N85 Richtung Innenstadt</a> · <a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0031_afp_BLT_A_N85_R.pdf" target="_blank" rel="noopener">Linie N85 Richtung Wolbeck</a><br><span class="nb-hint" data-i18n="s3_nachtbus_hint">Aussteigen an „Wolbeck Schulzentrum“ oder „Von-Holte-Str.“ – je nach Route wird die eine oder die andere Haltestelle angefahren.</span></span></li>
-        <li><span data-i18n="s3_fl_haltestelle">Nächste Bushaltestelle</span><span><a href="https://www.google.com/maps/search/?api=1&query=51.9161,7.7176" target="_blank" rel="noopener">Wolbeck Schulzentrum</a></span></li>
-        <li><span data-i18n="s3_fl_rad">Fahrradverleih</span><span><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/fahrradverleih" target="_blank" rel="noopener">Fahrradverleih-Stationen in Münster</a></span></li>
-        <li><span data-i18n="s3_fl_park">Parkmöglichkeit</span><span><a href="https://www.stadt-muenster.de/rathaus/smartes-muenster/parkleitsystem" target="_blank" rel="noopener">Parkmöglichkeiten in Münster</a></span></li>
-        <li><span data-i18n="s3_fl_taxi">Taxi / Fahrdienst</span><span data-i18n="s3_ph_taxi">0251 60011</span></li>
-      </ul>
+      <h2 data-i18n="s10_title">Unsere Lieblingsorte in Münster</h2>
+      <p data-i18n="s10_intro">Tippe auf einen Ort, um ihn auf der Karte zu sehen.</p>
+      <div class="poi-chips" id="poiChips"></div>
+      <div id="map"></div>
     </div>
   </div>
+
+  <div class="step" id="ausfluege">
+    <div class="step-num" aria-hidden="true">🌳</div>
+    <div class="step-body">
+      <h2 data-i18n="s11_title">Ausflugstipps in der Umgebung</h2>
+      <p data-i18n="s11_intro">Die berühmte „100-Schlösser-Route“ führt nur 100&nbsp;Meter am Bungalow vorbei – hier ein paar Ideen für jeden Geschmack.</p>
+      <div class="tag-row" id="tagRow">
+        <button class="tag-btn active" data-target="familien" data-i18n="tag_familien">Familie</button>
+        <button class="tag-btn" data-target="natur" data-i18n="tag_natur">Natur &amp; Rad</button>
+        <button class="tag-btn" data-target="wasser" data-i18n="tag_wasser">Wasser</button>
+        <button class="tag-btn" data-target="entspannung" data-i18n="tag_entspannung">Entspannung</button>
+        <button class="tag-btn" data-target="kultur" data-i18n="tag_kultur">Kultur</button>
+      </div>
+      <div class="activity-panel active" id="familien">
+        <ul>
+          <li><a href="https://www.wolbeck-muenster.de/wolbeck/natur-in-wolbeck/tiergarten-wolbeck/" target="_blank" rel="noopener" data-i18n="act_1">Wolbecker Tiergarten – direkt vor der Tür</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/aasee/allwetterzoo" target="_blank" rel="noopener" data-i18n="act_2">Allwetterzoo Münster</a></li>
+          <li><a href="https://ninfly.de/" target="_blank" rel="noopener" data-i18n="act_3">Ninfly – Trampolinpark, Ninja Sports Arena &amp; Motorikspielplatz</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/aasee/planetarium" target="_blank" rel="noopener" data-i18n="act_4">LWL-Museum für Naturkunde mit Planetarium</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Spielplatz+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener" data-i18n="act_5">Spielplätze in der Umgebung (Wolbeck)</a></li>
+          <li><a href="https://www.instagram.com/muenster4kids/" target="_blank" rel="noopener" data-i18n="act_6">@muenster4kids – Ausflugsziele, Familienabenteuer, Events &amp; mehr für Familien</a></li>
+        </ul>
+      </div>
+      <div class="activity-panel" id="natur">
+        <ul>
+          <li><a href="https://www.nabu-muensterland.de/wp-content/uploads/2025/01/Wolbecker-Tiergarten.pdf" target="_blank" rel="noopener" data-i18n="act_7">Naturführer Wolbecker Tiergarten (NABU)</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt/botanischer-garten" target="_blank" rel="noopener" data-i18n="act_8">Botanischer Garten am Schloss</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt/promenade" target="_blank" rel="noopener" data-i18n="act_9">Spaziergang auf der Promenade</a></li>
+          <li><a href="https://www.stadt-muenster.de/fileadmin/user_upload/stadt-muenster/80_tourismus/pdf/wanderungen_stadtgebiet_muenster.pdf" target="_blank" rel="noopener" data-i18n="act_10">Wanderkarte: Besondere Wanderungen durch Münster</a></li>
+          <li><a href="https://www.muensterland.com/tourismus/themen/aktiv-region-muensterland/wandern-muensterland/" target="_blank" rel="noopener" data-i18n="act_11">Wandern im Münsterland</a></li>
+          <li><a href="https://www.muenster.org/wolbeckentdecken/wp-content/uploads/2018/07/10.-Radregion-um-Wolbeck.pdf" target="_blank" rel="noopener" data-i18n="act_12">Radregion um Wolbeck (PDF)</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/radtouren-bis-35-km" target="_blank" rel="noopener" data-i18n="act_13">Radtouren bis 35 km ab Münster</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/fahrradverleih" target="_blank" rel="noopener" data-i18n="act_14">Fahrradverleih &amp; Radstationen in Münster</a></li>
+        </ul>
+      </div>
+      <div class="activity-panel" id="wasser">
+        <ul>
+          <li><a href="https://wersewerk.de/" target="_blank" rel="noopener" data-i18n="act_15">WerseWerk – Kanuverleih in Angelmodde</a></li>
+          <li><a href="https://www.pleistermuehle.de/" target="_blank" rel="noopener" data-i18n="act_16">Landgasthof Pleistermühle – Terrasse &amp; Kanustation an der Werse</a></li>
+          <li><a href="https://bootsverleih.overschmidt.de/" target="_blank" rel="noopener" data-i18n="act_17">Bootsverleih Aasee</a></li>
+          <li><a href="https://www.stadt-muenster.de/sportamt/baeder" target="_blank" rel="noopener" data-i18n="act_18">Schwimmbäder in Münster</a></li>
+          <li><a href="https://www.gemeindewerke-everswinkel.de/de/vitus-bad/" target="_blank" rel="noopener" data-i18n="act_19">Vitus-Bad Everswinkel</a></li>
+        </ul>
+      </div>
+      <div class="activity-panel" id="entspannung">
+        <ul>
+          <li><a href="https://carpesol.de/" target="_blank" rel="noopener" data-i18n="act_20">Carpesol Spa Therme Bad Rothenfelde</a></li>
+          <li><a href="https://www.stadtwerke-osnabrueck.de/nettebad" target="_blank" rel="noopener" data-i18n="act_21">Nettebad Osnabrück</a></li>
+          <li><a href="https://mywellness.de/standorte/muenster-mauritz/" target="_blank" rel="noopener" data-i18n="act_22">MyWellness Münster – private Spa-Suiten</a></li>
+          <li><a href="https://www.muensterland.com/en/tourism/i-am/mitten-im-leben/wellness-in-muensterland/" target="_blank" rel="noopener" data-i18n="act_23">Wellness im Münsterland – Zeit zu zweit</a></li>
+          <li><a href="https://kiepe-wolbeck.de/" target="_blank" rel="noopener" data-i18n="act_24">Die Kiepe in Wolbeck – Gaststätte</a></li>
+        </ul>
+      </div>
+      <div class="activity-panel" id="kultur">
+        <ul>
+          <li><a href="https://www.stadt-muenster.de/tourismus/kunst-kultur" target="_blank" rel="noopener" data-i18n="act_26">Kunst &amp; Kultur in Münster</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/kunst-kultur/museen" target="_blank" rel="noopener" data-i18n="act_27">Museen in Münster</a></li>
+          <li><a href="https://www.muenster.org/wolbeckentdecken/" target="_blank" rel="noopener" data-i18n="act_28">Wolbeck entdecken – Drostenhof &amp; historischer Ortskern</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener" data-i18n="act_29">Veranstaltungskalender Münster Marketing</a></li>
+        </ul>
+      </div>
+      <p class="more-inspo" data-i18n="s11_more">Noch mehr Inspiration: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore-Münster-Magazin mit 75 Tipps</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Ausflugsziele im Münsterland</a></p>
+    </div>
+  </div>
+
+
+
+
 
   <div class="phase" id="abreisen"><span class="phase-label" data-i18n="ph_abreisen">Abreisen</span></div>
   <div class="step" id="checkout">
@@ -834,31 +831,48 @@
 
   const pois = [
     { lat: 51.914956, lng: 7.717134, title: 'Kleiner Bungalow', desc: { de:'Dein Zuhause auf Zeit', en:'Your home away from home', nl:'Jouw tijdelijke thuis' } },
-    { lat: 51.91453, lng: 7.73440, title: 'Wolbecker Tiergarten', desc: { de:'Naherholungsgebiet mit Wegen entlang der Angel', en:'Local recreation area with paths along the Angel river', nl:'Recreatiegebied met paden langs de rivier de Angel' } },
-    { lat: 51.942312, lng: 7.596937, title: 'Aasee', desc: { de:'Münsters beliebter Freizeitsee mit Uferpromenade', en:"Münster's popular recreational lake with a lakeside promenade", nl:'Het populaire recreatiemeer van Münster met wandelpromenade' } },
-    { lat: 51.9522, lng: 7.6440, title: 'Stadthafen & Kreativkai', desc: { de:'Hafenviertel mit Cafés, Bars und Wasserblick', en:'Harbour district with cafés, bars and water views', nl:'Havenwijk met cafés, bars en uitzicht op het water' } },
-    { lat: 51.9636, lng: 7.6268, title: 'Münster Altstadt & Dom', desc: { de:"Münsters historische Altstadt & Dom", en:"Münster's historic old town & cathedral", nl:'Historische binnenstad & kathedraal van Münster' } },
-    { lat: 51.9625, lng: 7.6256, title: 'Domplatz & Wochenmarkt', desc: { de:'Historischer Platz am Dom mit Wochenmarkt (Mi & Sa)', en:'Historic square by the cathedral with a weekly market (Wed & Sat)', nl:'Historisch plein bij de kathedraal met weekmarkt (wo & za)' } },
-    { lat: 51.960333, lng: 7.624078, title: 'Homebeis', desc: { de:'Laden mit Produkten und Geschenken aus Münster und dem Münsterland', en:'Shop with local products and gifts from Münster and the Münsterland', nl:'Winkel met lokale producten en cadeaus uit Münster en het Münsterland' } },
-    { lat: 51.961520, lng: 7.629617, title: '1648 Café & Lounge', desc: { de:'Café im 11. und 12. Stock des Stadthauses mit Rundumblick über die Altstadt', en:'Café on the 11th and 12th floors of the Stadthaus with panoramic views over the old town', nl:'Café op de 11e en 12e verdieping van het Stadthaus met panoramisch uitzicht over de oude stad' } },
-    { lat: 51.96415, lng: 7.701918, title: 'Landgasthof Pleistermühle', desc: { de:'Idyllischer Landgasthof mit Biergarten & Kanustation an der Werse', en:'Idyllic country inn with beer garden & canoe station on the Werse', nl:'Idyllische landelijke herberg met biertuin & kanostation aan de Werse' } },
-    { lat: 51.923312, lng: 7.695438, title: 'WerseWerk', desc: { de:'Gastronomie mit Kanuverleih direkt an der Werse in Angelmodde – <a href="https://wersewerk.de/" target="_blank" rel="noopener">Website</a>', en:'Restaurant with canoe rental right on the Werse river in Angelmodde – <a href="https://wersewerk.de/" target="_blank" rel="noopener">Website</a>', nl:'Horeca met kanoverhuur direct aan de Werse in Angelmodde – <a href="https://wersewerk.de/" target="_blank" rel="noopener">Website</a>' } },
-    { lat: 51.9803, lng: 7.7934, title: 'Telgte', desc: { de:'Wallfahrtsstadt an der Ems mit historischer Altstadt', en:'Pilgrimage town on the Ems river with a historic old town', nl:'Bedevaartsstad aan de Eems met historische binnenstad' } }
+    { lat: 51.91453, lng: 7.73440, title: 'Wolbecker Tiergarten', url: 'https://www.wolbeck-muenster.de/wolbeck/natur-in-wolbeck/tiergarten-wolbeck/', desc: { de:'Naherholungsgebiet mit Wegen entlang der Angel', en:'Local recreation area with paths along the Angel river', nl:'Recreatiegebied met paden langs de rivier de Angel' } },
+    { lat: 51.9522, lng: 7.6440, title: 'Stadthafen & Kreativkai', url: 'https://www.stadt-muenster.de/tourismus/sehenswertes/hafen.html', desc: { de:'Hafenviertel mit Cafés, Bars und Wasserblick', en:'Harbour district with cafés, bars and water views', nl:'Havenwijk met cafés, bars en uitzicht op het water' } },
+    { lat: 51.9630, lng: 7.6262, title: 'Altstadt, Dom & Wochenmarkt', url: 'https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt', desc: { de:'Historische Altstadt mit Dom – auf dem Domplatz ist Mittwoch & Samstag Wochenmarkt', en:'Historic old town with the cathedral – weekly market on the Domplatz on Wednesdays & Saturdays', nl:'Historische binnenstad met de kathedraal – op woensdag & zaterdag weekmarkt op het Domplatz' } },
+    { lat: 51.960333, lng: 7.624078, title: 'Homebeis', url: 'https://www.google.com/maps/search/?api=1&query=Homebeis+Aegidiistra%C3%9Fe+2+M%C3%BCnster', desc: { de:'Laden mit Produkten und Geschenken aus Münster und dem Münsterland', en:'Shop with local products and gifts from Münster and the Münsterland', nl:'Winkel met lokale producten en cadeaus uit Münster en het Münsterland' } },
+    { lat: 51.961520, lng: 7.629617, title: '1648 Café & Lounge', url: 'https://www.stadt-muenster.de/en/tourismus/city-of-conferences/conference-locations/exceptional-locations/1648', desc: { de:'Café im 11. und 12. Stock des Stadthauses mit Rundumblick über die Altstadt', en:'Café on the 11th and 12th floors of the Stadthaus with panoramic views over the old town', nl:'Café op de 11e en 12e verdieping van het Stadthaus met panoramisch uitzicht over de oude stad' } },
+    { lat: 51.96415, lng: 7.701918, title: 'Landgasthof Pleistermühle', url: 'https://www.pleistermuehle.de/', desc: { de:'Idyllischer Landgasthof mit Biergarten & Kanustation an der Werse', en:'Idyllic country inn with beer garden & canoe station on the Werse', nl:'Idyllische landelijke herberg met biertuin & kanostation aan de Werse' } },
+    { lat: 51.923312, lng: 7.695438, title: 'WerseWerk', url: 'https://wersewerk.de/', desc: { de:'Gastronomie mit Kanuverleih direkt an der Werse in Angelmodde', en:'Restaurant with canoe rental right on the Werse river in Angelmodde', nl:'Horeca met kanoverhuur direct aan de Werse in Angelmodde' } },
   ];
 
   let currentMapLang = 'de';
+  function popupHtml(p, lang){
+    const link = p.url ? `<br><a href="${p.url}" target="_blank" rel="noopener">Website ↗</a>` : '';
+    return `<strong>${p.title}</strong><br>${p.desc[lang] || p.desc.de}${link}`;
+  }
   const markers = !map ? [] : pois.map(poi => {
     const m = L.marker([poi.lat, poi.lng]).addTo(map);
-    m.bindPopup(`<strong>${poi.title}</strong><br>${poi.desc[currentMapLang]}`);
+    m.bindPopup(popupHtml(poi, currentMapLang));
     return { marker: m, data: poi };
   });
 
   function updateMapLanguage(lang){
     currentMapLang = lang;
-    markers.forEach(({marker, data}) => {
-      marker.setPopupContent(`<strong>${data.title}</strong><br>${data.desc[lang] || data.desc.de}`);
-    });
+    markers.forEach(({marker, data}) => marker.setPopupContent(popupHtml(data, lang)));
   }
+
+  // Ortsbuttons über der Karte
+  (function(){
+    const wrap = document.getElementById('poiChips');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    pois.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'poi-chip'; b.textContent = p.title;
+      b.addEventListener('click', () => {
+        wrap.querySelectorAll('.poi-chip').forEach(x => x.classList.toggle('active', x === b));
+        if (!map || !markers[i]) return;
+        map.setView([p.lat, p.lng], i === 0 ? 15 : 14);
+        markers[i].marker.openPopup();
+      });
+      wrap.appendChild(b);
+    });
+  })();
 
   /* ---------- Übersetzungen ---------- */
   const translations = {
@@ -1024,7 +1038,7 @@
       g_key:"Key box", g_key_text:"To the left of the front door. You'll receive the PIN the evening before arrival.",
       g_route:"Directions", g_route_link:"Open route in Google Maps ↗",
       g_help:"Emergency", g_help_text:"Fire brigade & ambulance <strong>112</strong> · Police <strong>110</strong>", g_help_link:"All contacts & help →",
-      season_text:'<strong>Right now:</strong> During Advent, Münster\'s Christmas markets around St. Lambert\'s Church, the town hall courtyard and the Kiepenkerl are well worth a visit. Dates in the <a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener">events calendar</a>.',
+      season_text:'<strong>Right now:</strong> During Advent, Münster\'s Christmas markets around St. Lambert\'s Church, the town hall courtyard and the Kiepenkerl are well worth a visit. Locations and opening hours are on the <a href="https://www.stadt-muenster.de/weihnachten/startseite" target="_blank" rel="noopener">City of Münster Christmas market page</a>.',
       sos_btn:"Help",
       s14_title:"Help, Emergencies & Contact", s14_fl_tel:"Phone (emergency)",
       s7_fl_gelb:"Plastic & packaging",
@@ -1036,6 +1050,39 @@
       s6_d3_text:"There's a Nespresso machine and a filter coffee machine in the drawers under the oven. You'll find capsules and ground coffee there too.",
       tag_familien:"Families", tag_natur:"Nature & Cycling", tag_wasser:"Water", tag_entspannung:"Relaxation", tag_kultur:"Culture",
       poi_homebeis_desc:"Shop with local products and gifts from Münster and the Münsterland", poi_1648_desc:"Café on the 11th and 12th floors of the Stadthaus with panoramic views over the old town",
+      poi_dom_desc:"Historic old town with the cathedral – weekly market on the Domplatz on Wednesdays & Saturdays",
+      act_1:"Wolbecker Tiergarten – right on your doorstep",
+      act_2:"Allwetterzoo Münster (zoo)",
+      act_3:"Ninfly – trampoline park, ninja sports arena &amp; activity playground",
+      act_4:"LWL Museum of Natural History with planetarium",
+      act_5:"Playgrounds nearby (Wolbeck)",
+      act_6:"@muenster4kids – day trips, family adventures, events &amp; more",
+      act_7:"Nature guide to the Wolbecker Tiergarten (NABU, in German)",
+      act_8:"Botanical Garden by the Palace",
+      act_9:"Walk along the Promenade",
+      act_10:"Hiking map: special walks through Münster",
+      act_11:"Hiking in the Münsterland",
+      act_12:"Cycling around Wolbeck (PDF)",
+      act_13:"Bike tours up to 35 km from Münster",
+      act_14:"Bike rental &amp; bike stations in Münster",
+      act_15:"WerseWerk – canoe rental in Angelmodde",
+      act_16:"Pleistermühle country inn – terrace &amp; canoe station on the Werse",
+      act_17:"Boat rental on the Aasee lake",
+      act_18:"Swimming pools in Münster",
+      act_19:"Vitus-Bad Everswinkel (swimming pool)",
+      act_20:"Carpesol spa &amp; thermal baths, Bad Rothenfelde",
+      act_21:"Nettebad Osnabrück (leisure pool)",
+      act_22:"MyWellness Münster – private spa suites",
+      act_23:"Wellness in the Münsterland – time for two",
+      act_24:"Die Kiepe in Wolbeck – traditional restaurant",
+      act_25:"Restaurant guide on “Münster geht aus”",
+      act_26:"Art &amp; culture in Münster",
+      act_27:"Museums in Münster",
+      act_28:"Discover Wolbeck – Drostenhof &amp; historic village centre",
+      act_29:"Münster events calendar",
+      s10_title:"Our favourite places in Münster", s10_intro:"Tap a place to see it on the map.",
+      s11_intro:"The famous \u201c100 Castles Route\u201d passes just 100 metres from the bungalow – here are a few ideas for every taste.",
+      s11_more:'More inspiration: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore Münster magazine with 75 tips</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Day trips in the Münsterland</a>',
       footer_text:"Kleiner Bungalow – Guest house in Münster-Wolbeck"
     },
     nl: {
@@ -1200,7 +1247,7 @@
       g_key:"Sleutelkluis", g_key_text:"Links naast de voordeur. De pincode ontvang je de avond voor aankomst.",
       g_route:"Route", g_route_link:"Route openen in Google Maps ↗",
       g_help:"Noodgeval", g_help_text:"Brandweer & ambulance <strong>112</strong> · Politie <strong>110</strong>", g_help_link:"Alle contacten & hulp →",
-      season_text:'<strong>Nu actueel:</strong> In de adventstijd zijn de kerstmarkten van Münster rond de Lambertikerk, de binnenplaats van het stadhuis en de Kiepenkerl een bezoek waard. Data in de <a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener">evenementenkalender</a>.',
+      season_text:'<strong>Nu actueel:</strong> In de adventstijd zijn de kerstmarkten van Münster rond de Lambertikerk, de binnenplaats van het stadhuis en de Kiepenkerl een bezoek waard. Locaties en openingstijden vind je op de <a href="https://www.stadt-muenster.de/weihnachten/startseite" target="_blank" rel="noopener">kerstmarktpagina van de stad Münster</a>.',
       sos_btn:"Hulp",
       s14_title:"Hulp, noodgevallen & contact", s14_fl_tel:"Telefoon (noodgeval)",
       s7_fl_gelb:"Plastic & verpakkingen",
@@ -1212,6 +1259,39 @@
       s6_d3_text:"Er is een Nespresso-apparaat en een filterkoffiezetapparaat in de lades onder de oven. Capsules en gemalen koffie vind je daar ook.",
       tag_familien:"Gezinnen", tag_natur:"Natuur & fietsen", tag_wasser:"Water", tag_entspannung:"Ontspanning", tag_kultur:"Cultuur",
       poi_homebeis_desc:"Winkel met lokale producten en cadeaus uit Münster en het Münsterland", poi_1648_desc:"Café op de 11e en 12e verdieping van het Stadthaus met panoramisch uitzicht over de oude stad",
+      poi_dom_desc:"Historische binnenstad met de kathedraal – op woensdag & zaterdag weekmarkt op het Domplatz",
+      act_1:"Wolbecker Tiergarten – vlak voor de deur",
+      act_2:"Allwetterzoo Münster (dierentuin)",
+      act_3:"Ninfly – trampolinepark, ninja-sportarena &amp; beweegspeeltuin",
+      act_4:"LWL-natuurhistorisch museum met planetarium",
+      act_5:"Speeltuinen in de buurt (Wolbeck)",
+      act_6:"@muenster4kids – uitjes, gezinsavonturen, evenementen &amp; meer",
+      act_7:"Natuurgids Wolbecker Tiergarten (NABU, in het Duits)",
+      act_8:"Botanische tuin bij het slot",
+      act_9:"Wandeling over de Promenade",
+      act_10:"Wandelkaart: bijzondere wandelingen door Münster",
+      act_11:"Wandelen in het Münsterland",
+      act_12:"Fietsen rond Wolbeck (pdf)",
+      act_13:"Fietstochten tot 35 km vanuit Münster",
+      act_14:"Fietsverhuur &amp; fietsstations in Münster",
+      act_15:"WerseWerk – kanoverhuur in Angelmodde",
+      act_16:"Landgasthof Pleistermühle – terras &amp; kanostation aan de Werse",
+      act_17:"Bootverhuur op het Aasee",
+      act_18:"Zwembaden in Münster",
+      act_19:"Vitus-Bad Everswinkel (zwembad)",
+      act_20:"Carpesol spa &amp; thermen, Bad Rothenfelde",
+      act_21:"Nettebad Osnabrück (recreatiebad)",
+      act_22:"MyWellness Münster – privé spa-suites",
+      act_23:"Wellness in het Münsterland – tijd voor twee",
+      act_24:"Die Kiepe in Wolbeck – traditioneel restaurant",
+      act_25:"Restaurantoverzicht op „Münster geht aus”",
+      act_26:"Kunst &amp; cultuur in Münster",
+      act_27:"Musea in Münster",
+      act_28:"Ontdek Wolbeck – Drostenhof &amp; historisch dorpscentrum",
+      act_29:"Evenementenkalender Münster",
+      s10_title:"Onze favoriete plekken in Münster", s10_intro:"Tik op een plek om hem op de kaart te zien.",
+      s11_intro:"De beroemde \u2018100-kastelenroute\u2019 loopt op maar 100 meter van de bungalow – hier een paar ideeën voor elk wat wils.",
+      s11_more:'Meer inspiratie: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore-Münster-magazine met 75 tips</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Uitjes in het Münsterland</a>',
       footer_text:"Kleine Bungalow – Gastenverblijf in Münster-Wolbeck"
     }
   };
