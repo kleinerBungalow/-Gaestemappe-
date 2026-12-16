@@ -597,6 +597,8 @@
         <li><span class="dot"></span><span><strong>Stadthafen &amp; Kreativkai</strong> – <span data-i18n="poi_hafen_desc">Hafenviertel mit Cafés, Bars und Wasserblick</span> – <a href="https://www.stadt-muenster.de/tourismus/sehenswertes/hafen.html" target="_blank" rel="noopener">Website</a></span></li>
         <li><span class="dot"></span><span><strong>Münster Altstadt &amp; Dom</strong> – <span data-i18n="poi_dom_desc">Münsters historische Altstadt &amp; Dom</span> – <a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt" target="_blank" rel="noopener">Website</a></span></li>
         <li><span class="dot"></span><span><strong>Domplatz &amp; Wochenmarkt</strong> – <span data-i18n="poi_domplatz_desc">Historischer Platz am Dom mit Wochenmarkt (Mi &amp; Sa)</span> – <a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt" target="_blank" rel="noopener">Website</a> · <a href="https://www.stadt-muenster.de/maerkte/wochenmaerkte-in-muenster" target="_blank" rel="noopener">Wochenmarkt</a></span></li>
+        <li><span class="dot"></span><span><strong>Homebeis</strong> – <span data-i18n="poi_homebeis_desc">Laden mit Produkten und Geschenken aus Münster und dem Münsterland</span> – <a href="https://www.google.com/maps/search/?api=1&query=Homebeis+Aegidiistra%C3%9Fe+2+M%C3%BCnster" target="_blank" rel="noopener">Karte</a></span></li>
+        <li><span class="dot"></span><span><strong>1648 Café &amp; Lounge</strong> – <span data-i18n="poi_1648_desc">Café im 11. und 12. Stock des Stadthauses mit Rundumblick über die Altstadt</span> – <a href="https://www.stadt-muenster.de/en/tourismus/city-of-conferences/conference-locations/exceptional-locations/1648" target="_blank" rel="noopener">Website</a></span></li>
         <li><span class="dot"></span><span><strong>Landgasthof Pleistermühle</strong> – <span data-i18n="poi_pleistermuehle_desc">Idyllischer Landgasthof mit Biergarten &amp; Kanustation an der Werse</span> – <a href="https://www.pleistermuehle.de/" target="_blank" rel="noopener">Website</a></span></li>
         <li><span class="dot"></span><span><strong>WerseWerk</strong> – <span data-i18n="poi_wersewerk_desc">Gastronomie mit Kanuverleih direkt an der Werse in Angelmodde</span> – <a href="https://wersewerk.de/" target="_blank" rel="noopener">Website</a></span></li>
         <li><span class="dot"></span><span><strong>Telgte</strong> – <span data-i18n="poi_telgte_desc">Wallfahrtsstadt an der Ems mit historischer Altstadt</span> – <a href="https://www.muensterland.com/tourismus/orte-muensterland/orte-staedte-im-muensterland/telgte-tourismus/" target="_blank" rel="noopener">Website</a></span></li>
@@ -824,19 +826,21 @@
   });
 
   /* ---------- Interaktive Karte ---------- */
-  const map = window.L ? L.map('map').setView([51.9161, 7.7176], 14) : null;
+  const map = window.L ? L.map('map').setView([51.914956, 7.717134], 14) : null;
   if (map) L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap-Mitwirkende',
     maxZoom: 18
   }).addTo(map);
 
   const pois = [
-    { lat: 51.9161, lng: 7.7176, title: 'Kleiner Bungalow', desc: { de:'Dein Zuhause auf Zeit', en:'Your home away from home', nl:'Jouw tijdelijke thuis' } },
+    { lat: 51.914956, lng: 7.717134, title: 'Kleiner Bungalow', desc: { de:'Dein Zuhause auf Zeit', en:'Your home away from home', nl:'Jouw tijdelijke thuis' } },
     { lat: 51.91453, lng: 7.73440, title: 'Wolbecker Tiergarten', desc: { de:'Naherholungsgebiet mit Wegen entlang der Angel', en:'Local recreation area with paths along the Angel river', nl:'Recreatiegebied met paden langs de rivier de Angel' } },
     { lat: 51.942312, lng: 7.596937, title: 'Aasee', desc: { de:'Münsters beliebter Freizeitsee mit Uferpromenade', en:"Münster's popular recreational lake with a lakeside promenade", nl:'Het populaire recreatiemeer van Münster met wandelpromenade' } },
     { lat: 51.9522, lng: 7.6440, title: 'Stadthafen & Kreativkai', desc: { de:'Hafenviertel mit Cafés, Bars und Wasserblick', en:'Harbour district with cafés, bars and water views', nl:'Havenwijk met cafés, bars en uitzicht op het water' } },
     { lat: 51.9636, lng: 7.6268, title: 'Münster Altstadt & Dom', desc: { de:"Münsters historische Altstadt & Dom", en:"Münster's historic old town & cathedral", nl:'Historische binnenstad & kathedraal van Münster' } },
     { lat: 51.9625, lng: 7.6256, title: 'Domplatz & Wochenmarkt', desc: { de:'Historischer Platz am Dom mit Wochenmarkt (Mi & Sa)', en:'Historic square by the cathedral with a weekly market (Wed & Sat)', nl:'Historisch plein bij de kathedraal met weekmarkt (wo & za)' } },
+    { lat: 51.960333, lng: 7.624078, title: 'Homebeis', desc: { de:'Laden mit Produkten und Geschenken aus Münster und dem Münsterland', en:'Shop with local products and gifts from Münster and the Münsterland', nl:'Winkel met lokale producten en cadeaus uit Münster en het Münsterland' } },
+    { lat: 51.961520, lng: 7.629617, title: '1648 Café & Lounge', desc: { de:'Café im 11. und 12. Stock des Stadthauses mit Rundumblick über die Altstadt', en:'Café on the 11th and 12th floors of the Stadthaus with panoramic views over the old town', nl:'Café op de 11e en 12e verdieping van het Stadthaus met panoramisch uitzicht over de oude stad' } },
     { lat: 51.96415, lng: 7.701918, title: 'Landgasthof Pleistermühle', desc: { de:'Idyllischer Landgasthof mit Biergarten & Kanustation an der Werse', en:'Idyllic country inn with beer garden & canoe station on the Werse', nl:'Idyllische landelijke herberg met biertuin & kanostation aan de Werse' } },
     { lat: 51.923312, lng: 7.695438, title: 'WerseWerk', desc: { de:'Gastronomie mit Kanuverleih direkt an der Werse in Angelmodde – <a href="https://wersewerk.de/" target="_blank" rel="noopener">Website</a>', en:'Restaurant with canoe rental right on the Werse river in Angelmodde – <a href="https://wersewerk.de/" target="_blank" rel="noopener">Website</a>', nl:'Horeca met kanoverhuur direct aan de Werse in Angelmodde – <a href="https://wersewerk.de/" target="_blank" rel="noopener">Website</a>' } },
     { lat: 51.9803, lng: 7.7934, title: 'Telgte', desc: { de:'Wallfahrtsstadt an der Ems mit historischer Altstadt', en:'Pilgrimage town on the Ems river with a historic old town', nl:'Bedevaartsstad aan de Eems met historische binnenstad' } }
@@ -1031,6 +1035,7 @@
       s6_d1_summary:"Heating", s6_d2_text:"Dishwasher detergent and rinse aid are located under the sink.",
       s6_d3_text:"There's a Nespresso machine and a filter coffee machine in the drawers under the oven. You'll find capsules and ground coffee there too.",
       tag_familien:"Families", tag_natur:"Nature & Cycling", tag_wasser:"Water", tag_entspannung:"Relaxation", tag_kultur:"Culture",
+      poi_homebeis_desc:"Shop with local products and gifts from Münster and the Münsterland", poi_1648_desc:"Café on the 11th and 12th floors of the Stadthaus with panoramic views over the old town",
       footer_text:"Kleiner Bungalow – Guest house in Münster-Wolbeck"
     },
     nl: {
@@ -1206,6 +1211,7 @@
       s6_d1_summary:"Verwarming", s6_d2_text:"Vaatwasmiddel en glansspoelmiddel vind je onder de gootsteen.",
       s6_d3_text:"Er is een Nespresso-apparaat en een filterkoffiezetapparaat in de lades onder de oven. Capsules en gemalen koffie vind je daar ook.",
       tag_familien:"Gezinnen", tag_natur:"Natuur & fietsen", tag_wasser:"Water", tag_entspannung:"Ontspanning", tag_kultur:"Cultuur",
+      poi_homebeis_desc:"Winkel met lokale producten en cadeaus uit Münster en het Münsterland", poi_1648_desc:"Café op de 11e en 12e verdieping van het Stadthaus met panoramisch uitzicht over de oude stad",
       footer_text:"Kleine Bungalow – Gastenverblijf in Münster-Wolbeck"
     }
   };
