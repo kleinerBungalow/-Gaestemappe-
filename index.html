@@ -227,6 +227,71 @@
     border-radius:20px; z-index:60; box-shadow:0 4px 16px rgba(0,0,0,.2);
   }
   body.editing .edit-hint{display:block;}
+
+  /* ===== Neu: Struktur & Komponenten ===== */
+  .step-num{background:var(--sand); font-size:1.15rem;}
+  .phase{display:flex; align-items:center; gap:14px; margin:60px 0 4px; scroll-margin-top:64px;}
+  .phase::after{content:""; flex:1; height:1px; background:var(--ochre); opacity:.45;}
+  .phase-label{font-size:.78rem; text-transform:uppercase; letter-spacing:.16em; font-weight:600; color:var(--ochre);}
+  .phase + .step{border-top:none;}
+
+  .glance{scroll-margin-top:64px;}
+  .glance-title{font-size:1.5rem; margin-bottom:16px;}
+  .glance-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+  .g-card{background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 18px 16px; scroll-margin-top:70px;}
+  .g-wide{grid-column:1/-1;}
+  .g-head{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+  .g-ico{font-size:1.2rem; line-height:1;}
+  .g-card h3{font-size:1.05rem; margin:0;}
+  .g-card p{margin:0 0 6px; font-size:.92rem; color:#3a4033;}
+  .g-wifi{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:4px 0 14px;}
+  .g-wifi dt{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:#7a7f6c;}
+  .g-wifi dd{margin:2px 0 0; font-size:1.05rem; font-weight:600; color:var(--forest-deep); overflow-wrap:anywhere;}
+  @media (max-width:420px){ .g-wifi{grid-template-columns:1fr;} }
+  .g-actions{display:flex; gap:8px; flex-wrap:wrap;}
+  .g-btn{font:inherit; font-size:.85rem; font-weight:500; cursor:pointer; border:1px solid var(--forest);
+    background:var(--forest); color:#fff; border-radius:999px; padding:8px 16px;}
+  .g-btn-ghost{background:transparent; color:var(--forest);}
+  .g-qr{margin-top:14px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .g-qr[hidden]{display:none;}
+  .qr-box{background:#fff; padding:8px; border:1px solid var(--line); line-height:0;}
+  .g-small{font-size:.82rem !important; color:#7a7f6c !important; margin-top:10px !important;}
+  .g-link{font-weight:500; text-decoration:none;}
+  .g-alert{background:var(--forest); border-color:var(--forest);}
+  .g-alert h3, .g-alert p, .g-alert a{color:#fff !important;}
+  @media (max-width:600px){ .glance-grid{grid-template-columns:1fr;} }
+
+  .am-tabs{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 14px;}
+  .am-tab{font:inherit; font-size:.82rem; cursor:pointer; border:1px solid var(--line); background:var(--linen);
+    color:var(--forest-deep); border-radius:999px; padding:6px 14px;}
+  .am-tab.active{background:var(--forest); color:#fff; border-color:var(--forest);}
+  .am-room h4{display:none;}
+
+  .bin-label{display:inline-flex; align-items:center; gap:10px;}
+  .fact-list li .bin-label span{color:#5c6151; font-weight:400; text-align:left;}
+  .bin{width:14px; height:14px; border-radius:3px; flex:none; border:1px solid rgba(0,0,0,.15);}
+  .b-black{background:#2b2b2b;} .b-yellow{background:#f2c230;} .b-blue{background:#2f6db3;}
+  .b-brown{background:#7a5230;} .b-glass{background:linear-gradient(135deg,#7fb77e 50%,#e6e6e6 50%);}
+  .fact-list small{display:block; font-weight:400; color:#7a7f6c; font-size:.8rem;}
+
+  .season{margin:18px 0 0;}
+
+  .sos{position:fixed; left:16px; bottom:16px; z-index:55; display:inline-flex; gap:6px; align-items:center;
+    background:#a8322a; color:#fff; text-decoration:none; font-size:.85rem; font-weight:600;
+    padding:10px 16px; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,.22);}
+  footer{padding-bottom:70px;}
+
+  @media print{
+    .langbar,.quicknav,.sos,.edit-toolbar,.edit-hint,#map,.gallery,.g-actions,.g-qr,.tag-row,.am-tabs{display:none !important;}
+    header{background:none !important; color:#000; padding:0 0 12px;}
+    header h1, header p{color:#000 !important;}
+    body{background:#fff;}
+    main{padding:0;}
+    .activity-panel, .am-room{display:block !important;}
+    .am-room h4{display:block;}
+    .step{break-inside:avoid; padding:14px 0;}
+    .g-alert{background:#fff;} .g-alert h3, .g-alert p, .g-alert a{color:#000 !important;}
+  }
 </style>
 </head>
 <body>
@@ -249,26 +314,44 @@
 
 <nav class="quicknav">
   <div class="wrap">
-    <a href="#anreise" data-i18n="nav_anreise">Anreise</a>
-    <a href="#unterkunft" data-i18n="nav_unterkunft">Unterkunft</a>
-    <a href="#mobilitaet" data-i18n="nav_mobilitaet">Mobilität</a>
-    <a href="#wlan" data-i18n="nav_wlan">WLAN</a>
-    <a href="#technik" data-i18n="nav_technik">Haustechnik</a>
-    <a href="#muell" data-i18n="nav_muell">Mülltrennung</a>
-    <a href="#sicherheit" data-i18n="nav_sicherheit">Sicherheit</a>
-    <a href="#einkaufen" data-i18n="nav_einkaufen">Einkaufen</a>
-    <a href="#karte" data-i18n="nav_karte">Karte</a>
-    <a href="#ausfluege" data-i18n="nav_ausfluege">Ausflüge</a>
-    <a href="#steuer" data-i18n="nav_steuer">Beherbergungssteuer</a>
-    <a href="#checkout" data-i18n="nav_checkout">Check-out</a>
-    <a href="#kontakt" data-i18n="nav_kontakt">Kontakt</a>
+    <a href="#blick" data-i18n="nav_blick">Auf einen Blick</a>
+    <a href="#ankommen" data-i18n="nav_ankommen">Ankommen</a>
+    <a href="#wohnen" data-i18n="nav_wohnen">Wohnen</a>
+    <a href="#entdecken" data-i18n="nav_entdecken">Entdecken</a>
+    <a href="#abreisen" data-i18n="nav_abreisen">Abreisen</a>
+    <a href="#kontakt" data-i18n="nav_hilfe">Hilfe &amp; Kontakt</a>
   </div>
 </nav>
 
 <main class="wrap">
 
+  <section class="glance" id="blick">
+    <h2 class="glance-title" data-i18n="g_title">Auf einen Blick</h2>
+    <div class="glance-grid">
+
+      <div class="g-card">
+        <div class="g-head"><span class="g-ico" aria-hidden="true">🕓</span><h3 data-i18n="g_times">Ankunft &amp; Abreise</h3></div>
+        <p data-i18n="g_checkin">Check-in ab <strong>16:00 Uhr</strong></p>
+        <p data-i18n="g_checkout">Check-out bis <strong>11:00 Uhr</strong></p>
+      </div>
+
+      <div class="g-card">
+        <div class="g-head"><span class="g-ico" aria-hidden="true">📍</span><h3 data-i18n="g_route">Anfahrt</h3></div>
+        <p>Hamsens Busch 46a, 48167 Münster</p>
+        <p><a class="g-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hamsens+Busch+46a,+48167+M%C3%BCnster" target="_blank" rel="noopener" data-i18n="g_route_link">Route in Google Maps öffnen ↗</a></p>
+      </div>
+
+      <div class="g-card">
+        <div class="g-head"><span class="g-ico" aria-hidden="true">🔑</span><h3 data-i18n="g_key">Schlüsselbox</h3></div>
+        <p data-i18n="g_key_text">Links neben der Haustür. Den PIN bekommst du am Abend vor der Anreise.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="phase" id="ankommen"><span class="phase-label" data-i18n="ph_ankommen">Ankommen</span></div>
   <div class="step" id="anreise">
-    <div class="step-num">1</div>
+    <div class="step-num" aria-hidden="true">🚗</div>
     <div class="step-body">
       <h2 data-i18n="s1_title">Anreise &amp; Zugang</h2>
       <p data-i18n="s1_intro">Der Bungalow befindet sich am Ende einer Sackgasse auf der linken Seite. Er liegt etwas zurück, rechts neben Hausnummer 46. Die Schlüsselbox befindet sich links neben der Haustür.</p>
@@ -282,13 +365,13 @@
     </div>
   </div>
 
+  <div class="phase" id="wohnen"><span class="phase-label" data-i18n="ph_wohnen">Wohnen</span></div>
   <div class="step" id="unterkunft">
-    <div class="step-num">2</div>
+    <div class="step-num" aria-hidden="true">🏡</div>
     <div class="step-body">
       <h2 data-i18n="s2_title">Informationen zur Unterkunft</h2>
       <p data-i18n="s2_intro">Der Kleine Bungalow bietet auf rund 70&nbsp;m² Platz für bis zu vier Personen: ein separates Schlafzimmer, ein helles Wohnzimmer mit Schlafbereich, im Eingangsbereich ein geselliger Essbereich, eine voll ausgestattete Küche, ein modernes Bad sowie einen eigenen kleinen Gartenbereich.</p>
       <ul class="fact-list">
-        <li><span data-i18n="s2_fl_schluessel">Schlüssel</span><span data-i18n="s2_ph_schluessel">Die Schlüsselbox befindet sich links neben der Haustür</span></li>
         <li><span data-i18n="s2_fl_garten">Garten</span><span data-i18n="s2_ph_garten">Zugang durch die Garage</span></li>
         <li><span data-i18n="s2_fl_haustiere">Haustiere</span><span data-i18n="s2_ph_haustiere">nicht gestattet</span></li>
         <li><span data-i18n="s2_fl_rauchen">Rauchen</span><span data-i18n="s2_ph_rauchen">nur außerhalb der Unterkunft gestattet</span></li>
@@ -401,62 +484,40 @@
   (function(){
     var track=document.getElementById('unterkunftGallery'), box=document.getElementById('amenities');
     if(!track||!box) return;
-    var rooms=box.querySelectorAll('.am-room'), slides=Array.prototype.slice.call(track.children), cur=-2;
-    function show(i){
-      if(i===cur) return; cur=i;
-      var key=slides[i]?slides[i].getAttribute('data-room'):null, any=false;
-      for(var r=0;r<rooms.length;r++){
-        var on=!!key && rooms[r].getAttribute('data-room')===key;
-        rooms[r].hidden=!on; if(on) any=true;
-      }
-      box.hidden=!any;
+    var old=box.querySelector('.am-tabs'); if(old) old.remove();
+    var rooms=Array.prototype.slice.call(box.querySelectorAll('.am-room'));
+    if(!rooms.length) return;
+    var tabs=document.createElement('div'); tabs.className='am-tabs';
+    box.insertBefore(tabs, rooms[0]);
+    var btns=rooms.map(function(r){
+      var h=r.querySelector('h4'), b=document.createElement('button');
+      b.type='button'; b.className='am-tab';
+      b.setAttribute('data-i18n', h.getAttribute('data-i18n')); b.innerHTML=h.innerHTML;
+      b.addEventListener('click', function(){ show(r.getAttribute('data-room')); });
+      tabs.appendChild(b); return b;
+    });
+    function show(key){
+      rooms.forEach(function(r,i){ var on=r.getAttribute('data-room')===key; r.hidden=!on; btns[i].classList.toggle('active',on); });
     }
-    var tick=false;
-    track.addEventListener('scroll',function(){
+    show(rooms[0].getAttribute('data-room'));
+    // Beim Wischen durch die Galerie springt der passende Raum-Reiter mit
+    var slides=Array.prototype.slice.call(track.children), tick=false;
+    track.addEventListener('scroll', function(){
       if(tick) return; tick=true;
       requestAnimationFrame(function(){
         tick=false;
         var c=track.scrollLeft+track.clientWidth/2, best=0, bd=1e9;
-        slides.forEach(function(s,i){var d=Math.abs(s.offsetLeft+s.offsetWidth/2-c); if(d<bd){bd=d;best=i;}});
-        show(best);
+        slides.forEach(function(s,i){ var d=Math.abs(s.offsetLeft+s.offsetWidth/2-c); if(d<bd){bd=d;best=i;} });
+        var k=slides[best].getAttribute('data-room'); if(k) show(k);
       });
     });
-    show(0);
   })();
       </script>
     </div>
   </div>
 
-  <div class="step" id="mobilitaet">
-    <div class="step-num">3</div>
-    <div class="step-body">
-      <h2 data-i18n="s3_title">Mobilität (Busverbindung, Fahrradverleih, Parkmöglichkeit)</h2>
-      <p data-i18n="s3_intro">So kommst du während deines Aufenthalts bequem von A nach B:</p>
-      <ul class="fact-list">
-        <li><span data-i18n="s3_fl_bus">Busverbindung</span><span><a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0007_afp_WOSZ_02_8_H.pdf" target="_blank" rel="noopener">Linie 8 Richtung Innenstadt</a> · <a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0028_afp_HBF_C2_8_R.pdf" target="_blank" rel="noopener">Linie 8 Richtung Wolbeck</a></span></li>
-        <li><span data-i18n="s3_fl_nachtbus">Nachtbus</span><span><a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0026_afp_WOSZ_02_N85_H.pdf" target="_blank" rel="noopener">Linie N85 Richtung Innenstadt</a> · <a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0031_afp_BLT_A_N85_R.pdf" target="_blank" rel="noopener">Linie N85 Richtung Wolbeck</a><br><span class="nb-hint" data-i18n="s3_nachtbus_hint">Aussteigen an „Wolbeck Schulzentrum“ oder „Von-Holte-Str.“ – je nach Route wird die eine oder die andere Haltestelle angefahren.</span></span></li>
-        <li><span data-i18n="s3_fl_haltestelle">Nächste Bushaltestelle</span><span><a href="https://www.google.com/maps/search/?api=1&query=51.9161,7.7176" target="_blank" rel="noopener">Wolbeck Schulzentrum</a></span></li>
-        <li><span data-i18n="s3_fl_rad">Fahrradverleih</span><span><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/fahrradverleih" target="_blank" rel="noopener">Fahrradverleih-Stationen in Münster</a></span></li>
-        <li><span data-i18n="s3_fl_park">Parkmöglichkeit</span><span><a href="https://www.stadt-muenster.de/rathaus/smartes-muenster/parkleitsystem" target="_blank" rel="noopener">Parkmöglichkeiten in Münster</a></span></li>
-        <li><span data-i18n="s3_fl_taxi">Taxi / Fahrdienst</span><span data-i18n="s3_ph_taxi">0251 60011</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="step" id="wlan">
-    <div class="step-num">4</div>
-    <div class="step-body">
-      <h2 data-i18n="s4_title">WLAN</h2>
-      <ul class="fact-list">
-        <li><span data-i18n="s4_fl_ssid">Netzwerkname (SSID)</span><span data-i18n="s4_ph_ssid">Kleiner Bungalow</span></li>
-        <li><span data-i18n="s4_fl_pw">Passwort</span><span data-i18n="s4_ph_pw">HamsensBusch46a</span></li>
-      </ul>
-      <p data-i18n="s4_text">Bei Problemen einfach kurz melden.</p>
-    </div>
-  </div>
-
   <div class="step" id="technik">
-    <div class="step-num">5</div>
+    <div class="step-num" aria-hidden="true">🔧</div>
     <div class="step-body">
       <h2 data-i18n="s6_title">Haustechnik</h2>
       <p data-i18n="s6_intro">Bitte gehe verantwortungsvoll mit Wasser, Strom und Heizung um. Lüfte effektiv, mindestens zweimal täglich stoßlüften (alle Fenster ganz öffnen), und schalte Licht und Geräte aus, wenn sie nicht benötigt werden.</p>
@@ -486,7 +547,7 @@
       <details>
         <summary data-i18n="s6_d3_summary">Kaffeemaschine</summary>
         <div class="content">
-          <p data-i18n="s6_d3_text">Es gibt eine Nespresso-Maschine und eine Filtermaschine in der untersten Schublade unter dem Backofen. Kapseln und Pulver findest du in der Schublade unter dem Backofen.</p>
+          <p data-i18n="s6_d3_text">Es gibt eine Nespresso-Maschine und eine Filtermaschine in den Schubladen unter dem Backofen. Kapseln und Pulver findest du dort ebenfalls.</p>
         </div>
       </details>
       <details>
@@ -505,50 +566,26 @@
   </div>
 
   <div class="step" id="muell">
-    <div class="step-num">6</div>
+    <div class="step-num" aria-hidden="true">♻️</div>
     <div class="step-body">
       <h2 data-i18n="s7_title">Mülltrennung</h2>
       <ul class="fact-list">
-        <li><span data-i18n="s7_fl_rest">Restmüll</span><span data-i18n="s7_ph_rest">schwarze Tonne</span></li>
-        <li><span data-i18n="s7_fl_gelb">Plastik Verpackungen</span><span data-i18n="s7_ph_gelb">gelbe Tonne</span></li>
-        <li><span data-i18n="s7_fl_papier">Papier</span><span data-i18n="s7_ph_papier">blaue Tonne</span></li>
-        <li><span data-i18n="s7_fl_bio">Biomüll</span><span data-i18n="s7_ph_bio">braune Tonne</span></li>
-        <li><span data-i18n="s7_fl_glas">Glas</span><span><a href="https://maps.app.goo.gl/aNPQJb1i3wiupSi88" target="_blank" rel="noopener">Standort auf Karte ansehen</a></span></li>
+        <li><span class="bin-label"><i class="bin b-black"></i><span data-i18n="s7_fl_rest">Restmüll</span></span><span data-i18n="s7_ph_rest">schwarze Tonne<small>z. B. Hygieneartikel, Staubsaugerbeutel, Asche</small></span></li>
+        <li><span class="bin-label"><i class="bin b-yellow"></i><span data-i18n="s7_fl_gelb">Plastik &amp; Verpackungen</span></span><span data-i18n="s7_ph_gelb">gelbe Tonne<small>z. B. Joghurtbecher, Folien, Dosen, Tetrapaks</small></span></li>
+        <li><span class="bin-label"><i class="bin b-blue"></i><span data-i18n="s7_fl_papier">Papier</span></span><span data-i18n="s7_ph_papier">blaue Tonne<small>z. B. Kartons, Zeitungen, Papiertüten</small></span></li>
+        <li><span class="bin-label"><i class="bin b-brown"></i><span data-i18n="s7_fl_bio">Biomüll</span></span><span data-i18n="s7_ph_bio">braune Tonne<small>z. B. Obst- &amp; Gemüsereste, Kaffeesatz, Eierschalen</small></span></li>
+        <li><span class="bin-label"><i class="bin b-glass"></i><span data-i18n="s7_fl_glas">Glas</span></span><span><a href="https://maps.app.goo.gl/aNPQJb1i3wiupSi88" target="_blank" rel="noopener">Standort auf Karte ansehen</a></span></li>
       </ul>
     </div>
   </div>
 
-  <div class="step" id="sicherheit">
-    <div class="step-num">7</div>
-    <div class="step-body">
-      <h2 data-i18n="s8_title">Sicherheit &amp; Notfälle</h2>
-      <ul class="fact-list">
-        <li><span data-i18n="s8_fl_erstehilfe">Erste-Hilfe-Kasten</span><span data-i18n="s8_ph_erstehilfe">im Schrank über dem Backofen</span></li>
-        <li><span data-i18n="s8_fl_apotheke">Nächste Apotheke</span><span><a href="https://www.google.com/maps/search/?api=1&query=Apotheke+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Apotheke Wolbeck</a></span></li>
-        <li><span data-i18n="s8_fl_krankenhaus">Nächstes Krankenhaus</span><span><a href="https://www.google.com/maps/search/?api=1&query=Herz-Jesu-Krankenhaus+Hiltrup+M%C3%BCnster" target="_blank" rel="noopener">Herz-Jesu-Krankenhaus Hiltrup</a></span></li>
-        <li><span data-i18n="s8_fl_clemens">Krankenhaus mit Kinderstation</span><span><a href="https://www.google.com/maps/search/?api=1&query=Clemenshospital+D%C3%BCesbergweg+124+M%C3%BCnster" target="_blank" rel="noopener">Clemenshospital</a></span></li>
-      </ul>
-      <div class="note-box" data-i18n="s8_note">Notruf Feuerwehr &amp; Rettungsdienst: <strong>112</strong> · Polizei: <strong>110</strong> (deutschlandweit, kostenlos, auch ohne Guthaben erreichbar)</div>
-    </div>
-  </div>
+  <div class="phase" id="entdecken"><span class="phase-label" data-i18n="ph_entdecken">Entdecken</span></div>
 
-  <div class="step" id="einkaufen">
-    <div class="step-num">8</div>
-    <div class="step-body">
-      <h2 data-i18n="s9_title">Einkaufen &amp; Alltag in der Nähe</h2>
-      <ul class="fact-list">
-        <li><span data-i18n="s9_fl_supermarkt">Supermarkt</span><span><a href="https://www.google.com/maps/search/?api=1&query=Lidl+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Lidl Wolbeck</a> · <a href="https://www.google.com/maps/search/?api=1&query=Edeka+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Edeka Wolbeck</a></span></li>
-        <li><span data-i18n="s9_fl_drogerie">Drogeriemarkt</span><span><a href="https://www.google.com/maps/search/?api=1&query=Rossmann+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Rossmann Wolbeck</a></span></li>
-        <li><span data-i18n="s9_fl_baeckerei">Bäckerei</span><span><a href="https://www.google.com/maps/search/?api=1&query=B%C3%A4ckerei+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Bäckereien in Wolbeck</a></span></li>
-        <li><span data-i18n="s9_fl_hofladen">Hofladen</span><span><a href="https://www.google.com/maps/search/?api=1&query=Kr%C3%A4uterhof+Rohlmann+Everswinkeler+Stra%C3%9Fe+24+Wolbeck" target="_blank" rel="noopener">Kräuterhof Rohlmann</a></span></li>
-        <li><span data-i18n="s9_fl_waschsalon">Waschsalon</span><span><a href="https://maps.app.goo.gl/mE8aEtXXfMfKHyDd6?g_st=ic" target="_blank" rel="noopener" data-i18n="s9_link_waschsalon">Waschsalon Richtung Innenstadt</a></span></li>
-        <li><span data-i18n="s9_fl_restaurant">Restaurant-Tipp</span><span><a href="https://www.muenster-geht-aus.de/essen-gehen/restaurant.html" target="_blank" rel="noopener">Restaurantübersicht auf Münster geht aus</a></span></li>
-      </ul>
-    </div>
-  </div>
+  <!-- Diesen Kasten je nach Jahreszeit austauschen -->
+  <div class="note-box season" data-i18n="season_text"><strong>Gerade aktuell:</strong> Im Advent locken Münsters Weihnachtsmärkte rund um Lambertikirche, Rathaus-Innenhof und Kiepenkerl. Termine findest du im <a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener">Veranstaltungskalender</a>.</div>
 
   <div class="step" id="karte">
-    <div class="step-num">9</div>
+    <div class="step-num" aria-hidden="true">🗺️</div>
     <div class="step-body">
       <h2 data-i18n="s10_title">Interaktive Karte mit Empfehlungen</h2>
       <p data-i18n="s10_intro">Zoome und verschiebe die Karte, um unsere Lieblingsorte in der Umgebung zu entdecken. Ein Klick auf einen Punkt zeigt weitere Infos.</p>
@@ -570,110 +607,103 @@
   </div>
 
   <div class="step" id="ausfluege">
-    <div class="step-num">10</div>
+    <div class="step-num" aria-hidden="true">🌳</div>
     <div class="step-body">
       <h2 data-i18n="s11_title">Ausflugstipps in der Umgebung</h2>
       <p data-i18n="s11_intro">Die berühmte „100-Schlösser-Route" führt nur 100&nbsp;Meter am Bungalow vorbei – hier ein paar Ideen für jeden Geschmack. Noch mehr Inspiration liefert das offizielle <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener" data-i18n="s11_explore_link">Explore-Münster-Magazin mit 75 Münster-Tipps</a>. Erkunde auch das <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener" data-i18n="s11_muensterland_link">Münsterland mit all seinen Ausflugszielen</a>.</p>
       <div class="tag-row" id="tagRow">
-        <button class="tag-btn active" data-target="paare" data-i18n="tag_paare">Paare</button>
-        <button class="tag-btn" data-target="familien" data-i18n="tag_familien">Familien</button>
-        <button class="tag-btn" data-target="wanderer" data-i18n="tag_wanderer">Wanderer</button>
-        <button class="tag-btn" data-target="radfahrer" data-i18n="tag_radfahrer">Radfahrer</button>
+        <button class="tag-btn active" data-target="familien" data-i18n="tag_familien">Familie</button>
+        <button class="tag-btn" data-target="natur" data-i18n="tag_natur">Natur &amp; Rad</button>
+        <button class="tag-btn" data-target="wasser" data-i18n="tag_wasser">Wasser</button>
         <button class="tag-btn" data-target="entspannung" data-i18n="tag_entspannung">Entspannung</button>
         <button class="tag-btn" data-target="kultur" data-i18n="tag_kultur">Kultur</button>
-        <button class="tag-btn" data-target="wolbeck" data-i18n="tag_wolbeck">Wolbeck</button>
-        <button class="tag-btn" data-target="wassersport" data-i18n="tag_wassersport">Wassersport</button>
-        <button class="tag-btn" data-target="veranstaltungen" data-i18n="tag_veranstaltungen">Veranstaltungskalender</button>
       </div>
-      <div class="activity-panel active" id="paare">
-        <ul>
-          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt/botanischer-garten" target="_blank" rel="noopener">Botanischer Garten am Schloss</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt/promenade" target="_blank" rel="noopener">Spaziergang auf der Promenade</a></li>
-          <li><a href="https://www.muenster-geht-aus.de/essen-gehen/restaurant.html" target="_blank" rel="noopener">Restaurantübersicht auf Münster geht aus</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="familien">
+      <div class="activity-panel active" id="familien">
         <ul>
           <li><a href="https://www.wolbeck-muenster.de/wolbeck/natur-in-wolbeck/tiergarten-wolbeck/" target="_blank" rel="noopener">Wolbecker Tiergarten – direkt vor der Tür</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/aasee/allwetterzoo" target="_blank" rel="noopener">Allwetterzoo Münster</a></li>
           <li><a href="https://ninfly.de/" target="_blank" rel="noopener">Ninfly – Trampolinpark, Ninja Sports Arena &amp; Motorikspielplatz</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/aasee/planetarium" target="_blank" rel="noopener">LWL-Museum für Naturkunde mit Planetarium</a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&query=Spielplatz+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Spielplätze in der Umgebung (Wolbeck)</a></li>
-          <li><a href="https://www.gemeindewerke-everswinkel.de/de/vitus-bad/" target="_blank" rel="noopener">Vitus-Bad Everswinkel</a></li>
           <li><a href="https://www.instagram.com/muenster4kids/" target="_blank" rel="noopener">@muenster4kids – Ausflugsziele, Familienabenteuer, Events &amp; mehr für Familien</a></li>
         </ul>
       </div>
-      <div class="activity-panel" id="wanderer">
+      <div class="activity-panel" id="natur">
         <ul>
+          <li><a href="https://www.nabu-muensterland.de/wp-content/uploads/2025/01/Wolbecker-Tiergarten.pdf" target="_blank" rel="noopener">Naturführer Wolbecker Tiergarten (NABU)</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt/botanischer-garten" target="_blank" rel="noopener">Botanischer Garten am Schloss</a></li>
+          <li><a href="https://www.stadt-muenster.de/tourismus/sehenswertes/altstadt/promenade" target="_blank" rel="noopener">Spaziergang auf der Promenade</a></li>
           <li><a href="https://www.stadt-muenster.de/fileadmin/user_upload/stadt-muenster/80_tourismus/pdf/wanderungen_stadtgebiet_muenster.pdf" target="_blank" rel="noopener">Wanderkarte: Besondere Wanderungen durch Münster</a></li>
           <li><a href="https://www.muensterland.com/tourismus/themen/aktiv-region-muensterland/wandern-muensterland/" target="_blank" rel="noopener">Wandern im Münsterland</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="radfahrer">
-        <ul>
           <li><a href="https://www.muenster.org/wolbeckentdecken/wp-content/uploads/2018/07/10.-Radregion-um-Wolbeck.pdf" target="_blank" rel="noopener">Radregion um Wolbeck (PDF)</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/radtouren-bis-35-km" target="_blank" rel="noopener">Radtouren bis 35 km ab Münster</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/fahrradverleih" target="_blank" rel="noopener">Fahrradverleih &amp; Radstationen in Münster</a></li>
-          <li><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt" target="_blank" rel="noopener">Fahrradstadt | Stadt Münster</a></li>
+        </ul>
+      </div>
+      <div class="activity-panel" id="wasser">
+        <ul>
+          <li><a href="https://wersewerk.de/" target="_blank" rel="noopener">WerseWerk – Kanuverleih in Angelmodde</a></li>
+          <li><a href="https://www.pleistermuehle.de/" target="_blank" rel="noopener">Landgasthof Pleistermühle – Terrasse &amp; Kanustation an der Werse</a></li>
+          <li><a href="https://bootsverleih.overschmidt.de/" target="_blank" rel="noopener">Bootsverleih Aasee</a></li>
+          <li><a href="https://www.stadt-muenster.de/sportamt/baeder" target="_blank" rel="noopener">Schwimmbäder in Münster</a></li>
+          <li><a href="https://www.gemeindewerke-everswinkel.de/de/vitus-bad/" target="_blank" rel="noopener">Vitus-Bad Everswinkel</a></li>
         </ul>
       </div>
       <div class="activity-panel" id="entspannung">
         <ul>
-          <li><a href="https://www.muensterland.com/en/tourism/i-am/mitten-im-leben/wellness-in-muensterland/" target="_blank" rel="noopener">Wellness im Münsterland – Zeit zu zweit</a></li>
-          <li><a href="https://www.stadt-muenster.de/sportamt/baeder" target="_blank" rel="noopener">Schwimmbäder in Münster</a></li>
           <li><a href="https://carpesol.de/" target="_blank" rel="noopener">Carpesol Spa Therme Bad Rothenfelde</a></li>
-          <li><a href="https://www.gemeindewerke-everswinkel.de/de/vitus-bad/" target="_blank" rel="noopener">Vitus-Bad Everswinkel</a></li>
           <li><a href="https://www.stadtwerke-osnabrueck.de/nettebad" target="_blank" rel="noopener">Nettebad Osnabrück</a></li>
           <li><a href="https://mywellness.de/standorte/muenster-mauritz/" target="_blank" rel="noopener">MyWellness Münster – private Spa-Suiten</a></li>
+          <li><a href="https://www.muensterland.com/en/tourism/i-am/mitten-im-leben/wellness-in-muensterland/" target="_blank" rel="noopener">Wellness im Münsterland – Zeit zu zweit</a></li>
+          <li><a href="https://kiepe-wolbeck.de/" target="_blank" rel="noopener">Die Kiepe in Wolbeck – Gaststätte</a></li>
+          <li><a href="https://www.muenster-geht-aus.de/essen-gehen/restaurant.html" target="_blank" rel="noopener">Restaurantübersicht auf Münster geht aus</a></li>
         </ul>
       </div>
       <div class="activity-panel" id="kultur">
         <ul>
           <li><a href="https://www.stadt-muenster.de/tourismus/kunst-kultur" target="_blank" rel="noopener">Kunst &amp; Kultur in Münster</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/kunst-kultur/museen" target="_blank" rel="noopener">Museen in Münster</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="wolbeck">
-        <ul>
-          <li><a href="https://www.muenster.org/wolbeckentdecken/" target="_blank" rel="noopener">Wolbeck entdecken</a></li>
-          <li><a href="https://kiepe-wolbeck.de/" target="_blank" rel="noopener">Die Kiepe in Wolbeck – Gaststätte</a></li>
-          <li><a href="https://www.nabu-muensterland.de/wp-content/uploads/2025/01/Wolbecker-Tiergarten.pdf" target="_blank" rel="noopener">Naturführer Wolbecker Tiergarten (NABU)</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="wassersport">
-        <ul>
-          <li><a href="https://www.pleistermuehle.de/" target="_blank" rel="noopener">Landgasthof Pleistermühle – Terrasse an der Werse</a></li>
-          <li><a href="https://bootsverleih.overschmidt.de/" target="_blank" rel="noopener">Bootsverleih Aasee</a></li>
-          <li><a href="https://www.stadt-muenster.de/sportamt/baeder" target="_blank" rel="noopener">Schwimmbäder in Münster</a></li>
-          <li><a href="https://wersewerk.de/" target="_blank" rel="noopener">WerseWerk – Kanuverleih in Angelmodde</a></li>
-          <li><a href="https://www.gemeindewerke-everswinkel.de/de/vitus-bad/" target="_blank" rel="noopener">Vitus-Bad Everswinkel</a></li>
-        </ul>
-      </div>
-      <div class="activity-panel" id="veranstaltungen">
-        <ul>
+          <li><a href="https://www.muenster.org/wolbeckentdecken/" target="_blank" rel="noopener">Wolbeck entdecken – Drostenhof &amp; historischer Ortskern</a></li>
           <li><a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener">Veranstaltungskalender Münster Marketing</a></li>
         </ul>
       </div>
     </div>
   </div>
 
-  <div class="step" id="steuer">
-    <div class="step-num">11</div>
+  <div class="step" id="einkaufen">
+    <div class="step-num" aria-hidden="true">🛒</div>
     <div class="step-body">
-      <h2 data-i18n="s12_title">Beherbergungssteuer</h2>
-      <p data-i18n="s12_intro">Die Stadt Münster erhebt auf Übernachtungen eine Beherbergungssteuer in Höhe von <strong>4,5&nbsp;% des Übernachtungspreises</strong>. Sie wird vor Ort abgerechnet.</p>
-      <details>
-        <summary data-i18n="s12_d1_summary">Wer zahlt die Steuer?</summary>
-        <div class="content">
-          <p data-i18n="s12_d1_text">Sie gilt für alle touristischen Übernachtungen und ist vom Gast zu bezahlen.</p>
-        </div>
-      </details>
-      <div class="note-box" data-i18n="s12_note">Die genaue Endabrechnung findest du auf dem Tisch in der Unterkunft. Bitte hinterlege das Geld bar oder sende es via PayPal.</div>
+      <h2 data-i18n="s9_title">Einkaufen &amp; Alltag in der Nähe</h2>
+      <ul class="fact-list">
+        <li><span data-i18n="s9_fl_supermarkt">Supermarkt</span><span><a href="https://www.google.com/maps/search/?api=1&query=Lidl+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Lidl Wolbeck</a> · <a href="https://www.google.com/maps/search/?api=1&query=Edeka+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Edeka Wolbeck</a></span></li>
+        <li><span data-i18n="s9_fl_drogerie">Drogeriemarkt</span><span><a href="https://www.google.com/maps/search/?api=1&query=Rossmann+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Rossmann Wolbeck</a></span></li>
+        <li><span data-i18n="s9_fl_baeckerei">Bäckerei</span><span><a href="https://www.google.com/maps/search/?api=1&query=B%C3%A4ckerei+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Bäckereien in Wolbeck</a></span></li>
+        <li><span data-i18n="s9_fl_hofladen">Hofladen</span><span><a href="https://www.google.com/maps/search/?api=1&query=Kr%C3%A4uterhof+Rohlmann+Everswinkeler+Stra%C3%9Fe+24+Wolbeck" target="_blank" rel="noopener">Kräuterhof Rohlmann</a></span></li>
+        <li><span data-i18n="s9_fl_waschsalon">Waschsalon</span><span><a href="https://maps.app.goo.gl/mE8aEtXXfMfKHyDd6?g_st=ic" target="_blank" rel="noopener" data-i18n="s9_link_waschsalon">Waschsalon Richtung Innenstadt</a></span></li>
+        <li><span data-i18n="s9_fl_restaurant">Restaurant-Tipp</span><span><a href="https://www.muenster-geht-aus.de/essen-gehen/restaurant.html" target="_blank" rel="noopener">Restaurantübersicht auf Münster geht aus</a></span></li>
+      </ul>
     </div>
   </div>
 
+  <div class="step" id="mobilitaet">
+    <div class="step-num" aria-hidden="true">🚌</div>
+    <div class="step-body">
+      <h2 data-i18n="s3_title">Mobilität (Busverbindung, Fahrradverleih, Parkmöglichkeit)</h2>
+      <p data-i18n="s3_intro">So kommst du während deines Aufenthalts bequem von A nach B:</p>
+      <ul class="fact-list">
+        <li><span data-i18n="s3_fl_bus">Busverbindung</span><span><a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0007_afp_WOSZ_02_8_H.pdf" target="_blank" rel="noopener">Linie 8 Richtung Innenstadt</a> · <a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0028_afp_HBF_C2_8_R.pdf" target="_blank" rel="noopener">Linie 8 Richtung Wolbeck</a></span></li>
+        <li><span data-i18n="s3_fl_nachtbus">Nachtbus</span><span><a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0026_afp_WOSZ_02_N85_H.pdf" target="_blank" rel="noopener">Linie N85 Richtung Innenstadt</a> · <a href="https://www.stadtwerke-muenster.de/fahrplandaten/afp/0031_afp_BLT_A_N85_R.pdf" target="_blank" rel="noopener">Linie N85 Richtung Wolbeck</a><br><span class="nb-hint" data-i18n="s3_nachtbus_hint">Aussteigen an „Wolbeck Schulzentrum“ oder „Von-Holte-Str.“ – je nach Route wird die eine oder die andere Haltestelle angefahren.</span></span></li>
+        <li><span data-i18n="s3_fl_haltestelle">Nächste Bushaltestelle</span><span><a href="https://www.google.com/maps/search/?api=1&query=51.9161,7.7176" target="_blank" rel="noopener">Wolbeck Schulzentrum</a></span></li>
+        <li><span data-i18n="s3_fl_rad">Fahrradverleih</span><span><a href="https://www.stadt-muenster.de/tourismus/fahrradstadt/fahrradverleih" target="_blank" rel="noopener">Fahrradverleih-Stationen in Münster</a></span></li>
+        <li><span data-i18n="s3_fl_park">Parkmöglichkeit</span><span><a href="https://www.stadt-muenster.de/rathaus/smartes-muenster/parkleitsystem" target="_blank" rel="noopener">Parkmöglichkeiten in Münster</a></span></li>
+        <li><span data-i18n="s3_fl_taxi">Taxi / Fahrdienst</span><span data-i18n="s3_ph_taxi">0251 60011</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phase" id="abreisen"><span class="phase-label" data-i18n="ph_abreisen">Abreisen</span></div>
   <div class="step" id="checkout">
-    <div class="step-num">12</div>
+    <div class="step-num" aria-hidden="true">👋</div>
     <div class="step-body">
       <h2 data-i18n="s13_title">Check-out</h2>
       <p data-i18n="s13_intro">Check-out ist bis 11:00 Uhr. Damit alles reibungslos läuft, bitten wir dich um Folgendes:</p>
@@ -696,16 +726,39 @@
     </div>
   </div>
 
-  <div class="step" id="kontakt">
-    <div class="step-num">13</div>
+  <div class="step" id="steuer">
+    <div class="step-num" aria-hidden="true">🧾</div>
     <div class="step-body">
-      <h2 data-i18n="s14_title">Kontakt &amp; Notfälle</h2>
-      <ul class="fact-list">
+      <h2 data-i18n="s12_title">Beherbergungssteuer</h2>
+      <p data-i18n="s12_intro">Die Stadt Münster erhebt auf Übernachtungen eine Beherbergungssteuer in Höhe von <strong>4,5&nbsp;% des Übernachtungspreises</strong>. Sie wird vor Ort abgerechnet.</p>
+      <details>
+        <summary data-i18n="s12_d1_summary">Wer zahlt die Steuer?</summary>
+        <div class="content">
+          <p data-i18n="s12_d1_text">Sie gilt für alle touristischen Übernachtungen und ist vom Gast zu bezahlen.</p>
+        </div>
+      </details>
+      <div class="note-box" data-i18n="s12_note">Die genaue Endabrechnung findest du auf dem Tisch in der Unterkunft. Bitte hinterlege das Geld bar oder sende es via PayPal.</div>
+    </div>
+  </div>
+
+  <div class="phase" id="hilfe"><span class="phase-label" data-i18n="ph_hilfe">Hilfe &amp; Kontakt</span></div>
+  <div class="step" id="kontakt">
+    <div class="step-num" aria-hidden="true">☎️</div>
+    <div class="step-body">
+      <h2 data-i18n="s14_title">Hilfe, Notfälle &amp; Kontakt</h2>
+      <p data-i18n="s14_invite">Solltest du während deines Aufenthalts etwas benötigen, Fragen haben, oder etwas nicht funktionieren, melde dich jederzeit gerne bei uns.</p>
+      <ul class="fact-list" id="sicherheit">
         <li><span data-i18n="s14_fl_app">Buchungsapp</span><span data-i18n="s14_ph_app">Am schnellsten erreichst du uns über die Nachrichtenfunktion deiner Buchungsapp (Airbnb oder FeWo)</span></li>
         <li><span data-i18n="s14_fl_email">E-Mail</span><span><a href="mailto:kleinerbungalow@gmx.de">kleinerbungalow@gmx.de</a></span></li>
-        <li><span data-i18n="s14_fl_adresse">Adresse</span><span>Hamsens Busch 46a, 48167 Münster</span></li>
+        <!-- TODO Telefonnummer für Notfälle ergänzen, z. B.:
+        <li><span data-i18n="s14_fl_tel">Telefon (Notfall)</span><span><a href="tel:+49000000000">0000 000000</a></span></li>
+        -->
+        <li><span data-i18n="s8_fl_erstehilfe">Erste-Hilfe-Kasten</span><span data-i18n="s8_ph_erstehilfe">im Schrank über dem Backofen</span></li>
+        <li><span data-i18n="s8_fl_apotheke">Nächste Apotheke</span><span><a href="https://www.google.com/maps/search/?api=1&query=Apotheke+Wolbeck+M%C3%BCnster" target="_blank" rel="noopener">Apotheke Wolbeck</a></span></li>
+        <li><span data-i18n="s8_fl_krankenhaus">Nächstes Krankenhaus</span><span><a href="https://www.google.com/maps/search/?api=1&query=Herz-Jesu-Krankenhaus+Hiltrup+M%C3%BCnster" target="_blank" rel="noopener">Herz-Jesu-Krankenhaus Hiltrup</a></span></li>
+        <li><span data-i18n="s8_fl_clemens">Krankenhaus mit Kinderstation</span><span><a href="https://www.google.com/maps/search/?api=1&query=Clemenshospital+D%C3%BCesbergweg+124+M%C3%BCnster" target="_blank" rel="noopener">Clemenshospital</a></span></li>
       </ul>
-      <p data-i18n="s14_invite">Solltest du während deines Aufenthalts etwas benötigen, Fragen haben, oder etwas nicht funktionieren, melde dich jederzeit gerne bei uns.</p>
+      <div class="note-box" data-i18n="s8_note">Notruf Feuerwehr &amp; Rettungsdienst: <strong>112</strong> · Polizei: <strong>110</strong> (deutschlandweit, kostenlos, auch ohne Guthaben erreichbar)</div>
       <p style="margin-top:14px;" data-i18n="s14_closing">Wir wünschen dir einen erholsamen Aufenthalt im Kleinen Bungalow!</p>
     </div>
   </div>
@@ -715,6 +768,8 @@
 <footer data-i18n="footer_text">
   Kleiner Bungalow – Gästehaus in Münster-Wolbeck
 </footer>
+
+<a href="#kontakt" class="sos"><span aria-hidden="true">🆘</span><span data-i18n="sos_btn">Hilfe</span></a>
 
 <div class="edit-hint">Bearbeitungsmodus aktiv – klicke auf einen Text, um ihn zu ändern.</div>
 <div class="edit-toolbar">
@@ -769,8 +824,8 @@
   });
 
   /* ---------- Interaktive Karte ---------- */
-  const map = L.map('map').setView([51.9161, 7.7176], 14);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const map = window.L ? L.map('map').setView([51.9161, 7.7176], 14) : null;
+  if (map) L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap-Mitwirkende',
     maxZoom: 18
   }).addTo(map);
@@ -788,7 +843,7 @@
   ];
 
   let currentMapLang = 'de';
-  const markers = pois.map(poi => {
+  const markers = !map ? [] : pois.map(poi => {
     const m = L.marker([poi.lat, poi.lng]).addTo(map);
     m.bindPopup(`<strong>${poi.title}</strong><br>${poi.desc[currentMapLang]}`);
     return { marker: m, data: poi };
@@ -957,6 +1012,25 @@
       s14_fl_adresse:"Address",
       s14_invite:"If you need anything during your stay, have questions, or something isn't working, feel free to reach out to us at any time.",
       s14_closing:"We wish you a relaxing stay at the Kleiner Bungalow!",
+      nav_blick:"At a glance", nav_ankommen:"Arrive", nav_wohnen:"Your stay", nav_entdecken:"Explore", nav_abreisen:"Departure", nav_hilfe:"Help & contact",
+      ph_ankommen:"Arrive", ph_wohnen:"Your stay", ph_entdecken:"Explore", ph_abreisen:"Departure", ph_hilfe:"Help & contact",
+      g_title:"At a glance", g_copy:"Copy password", g_copied:"Copied ✓", g_qr:"QR code to connect",
+      g_qr_hint:"Scan with your phone camera to join the WiFi.",
+      g_times:"Arrival & departure", g_checkin:"Check-in from <strong>4:00 PM</strong>", g_checkout:"Check-out by <strong>11:00 AM</strong>",
+      g_key:"Key box", g_key_text:"To the left of the front door. You'll receive the PIN the evening before arrival.",
+      g_route:"Directions", g_route_link:"Open route in Google Maps ↗",
+      g_help:"Emergency", g_help_text:"Fire brigade & ambulance <strong>112</strong> · Police <strong>110</strong>", g_help_link:"All contacts & help →",
+      season_text:'<strong>Right now:</strong> During Advent, Münster\'s Christmas markets around St. Lambert\'s Church, the town hall courtyard and the Kiepenkerl are well worth a visit. Dates in the <a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener">events calendar</a>.',
+      sos_btn:"Help",
+      s14_title:"Help, Emergencies & Contact", s14_fl_tel:"Phone (emergency)",
+      s7_fl_gelb:"Plastic & packaging",
+      s7_ph_rest:"black bin<small>e.g. hygiene products, vacuum bags, ash</small>",
+      s7_ph_gelb:"yellow bin<small>e.g. yoghurt pots, foil, cans, drink cartons</small>",
+      s7_ph_papier:"blue bin<small>e.g. cardboard, newspapers, paper bags</small>",
+      s7_ph_bio:"brown bin<small>e.g. fruit & vegetable scraps, coffee grounds, eggshells</small>",
+      s6_d1_summary:"Heating", s6_d2_text:"Dishwasher detergent and rinse aid are located under the sink.",
+      s6_d3_text:"There's a Nespresso machine and a filter coffee machine in the drawers under the oven. You'll find capsules and ground coffee there too.",
+      tag_familien:"Families", tag_natur:"Nature & Cycling", tag_wasser:"Water", tag_entspannung:"Relaxation", tag_kultur:"Culture",
       footer_text:"Kleiner Bungalow – Guest house in Münster-Wolbeck"
     },
     nl: {
@@ -1113,6 +1187,25 @@
       s14_fl_adresse:"Adres",
       s14_invite:"Heb je tijdens je verblijf iets nodig, heb je vragen, of werkt er iets niet? Neem gerust altijd contact met ons op.",
       s14_closing:"We wensen je een heerlijk verblijf in de Kleine Bungalow!",
+      nav_blick:"In één oogopslag", nav_ankommen:"Aankomst", nav_wohnen:"Verblijf", nav_entdecken:"Ontdekken", nav_abreisen:"Vertrek", nav_hilfe:"Hulp & contact",
+      ph_ankommen:"Aankomst", ph_wohnen:"Verblijf", ph_entdecken:"Ontdekken", ph_abreisen:"Vertrek", ph_hilfe:"Hulp & contact",
+      g_title:"In één oogopslag", g_copy:"Wachtwoord kopiëren", g_copied:"Gekopieerd ✓", g_qr:"QR-code om te verbinden",
+      g_qr_hint:"Scan met de camera van je telefoon en je bent verbonden met de wifi.",
+      g_times:"Aankomst & vertrek", g_checkin:"Inchecken vanaf <strong>16:00 uur</strong>", g_checkout:"Uitchecken tot <strong>11:00 uur</strong>",
+      g_key:"Sleutelkluis", g_key_text:"Links naast de voordeur. De pincode ontvang je de avond voor aankomst.",
+      g_route:"Route", g_route_link:"Route openen in Google Maps ↗",
+      g_help:"Noodgeval", g_help_text:"Brandweer & ambulance <strong>112</strong> · Politie <strong>110</strong>", g_help_link:"Alle contacten & hulp →",
+      season_text:'<strong>Nu actueel:</strong> In de adventstijd zijn de kerstmarkten van Münster rond de Lambertikerk, de binnenplaats van het stadhuis en de Kiepenkerl een bezoek waard. Data in de <a href="https://www.stadt-muenster.de/tourismus/veranstaltungen#/list" target="_blank" rel="noopener">evenementenkalender</a>.',
+      sos_btn:"Hulp",
+      s14_title:"Hulp, noodgevallen & contact", s14_fl_tel:"Telefoon (noodgeval)",
+      s7_fl_gelb:"Plastic & verpakkingen",
+      s7_ph_rest:"zwarte container<small>bijv. hygiëneartikelen, stofzuigerzakken, as</small>",
+      s7_ph_gelb:"gele container<small>bijv. yoghurtbekers, folie, blikjes, drankkartons</small>",
+      s7_ph_papier:"blauwe container<small>bijv. karton, kranten, papieren zakken</small>",
+      s7_ph_bio:"bruine container<small>bijv. groente- en fruitresten, koffiedik, eierschalen</small>",
+      s6_d1_summary:"Verwarming", s6_d2_text:"Vaatwasmiddel en glansspoelmiddel vind je onder de gootsteen.",
+      s6_d3_text:"Er is een Nespresso-apparaat en een filterkoffiezetapparaat in de lades onder de oven. Capsules en gemalen koffie vind je daar ook.",
+      tag_familien:"Gezinnen", tag_natur:"Natuur & fietsen", tag_wasser:"Water", tag_entspannung:"Ontspanning", tag_kultur:"Cultuur",
       footer_text:"Kleine Bungalow – Gastenverblijf in Münster-Wolbeck"
     }
   };
@@ -1139,25 +1232,78 @@
   const deSnapshot = new Map();
   document.querySelectorAll('[data-i18n]').forEach(el => deSnapshot.set(el, el.innerHTML));
 
+  let currentLang = 'de';
+  function switchLang(lang, remember){
+    if (lang === 'de') {
+      deSnapshot.forEach((html, el) => el.innerHTML = html);
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === 'de'));
+      document.documentElement.lang = 'de';
+      updateMapLanguage('de');
+    } else {
+      applyLanguage(lang);
+    }
+    currentLang = lang;
+    if (remember) { try { localStorage.setItem('gm_lang', lang); } catch(e){} }
+  }
   document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      if (lang === 'de') {
-        deSnapshot.forEach((html, el) => el.innerHTML = html);
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === 'de'));
-        document.documentElement.lang = 'de';
-        updateMapLanguage('de');
-      } else {
-        applyLanguage(lang);
+    btn.addEventListener('click', () => switchLang(btn.dataset.lang, true));
+  });
+  // Gespeicherte Wahl oder Browsersprache verwenden (sonst Englisch für internationale Gäste)
+  (function(){
+    let l = null;
+    try { l = localStorage.getItem('gm_lang'); } catch(e){}
+    if (!l) {
+      const n = (navigator.language || 'de').slice(0,2).toLowerCase();
+      l = n === 'de' ? 'de' : (n === 'nl' ? 'nl' : 'en');
+    }
+    if (l !== 'de' && translations[l]) switchLang(l, false);
+  })();
+
+  function tr(key, fallback){
+    return (currentLang !== 'de' && translations[currentLang] && translations[currentLang][key]) || fallback;
+  }
+
+  /* ---------- WLAN: Passwort kopieren & QR-Code ---------- */
+  (function(){
+    const copyBtn = document.getElementById('copyPw');
+    const qrBtn = document.getElementById('qrToggle');
+    const qrWrap = document.getElementById('wifiQr');
+    const getPw = () => document.getElementById('wifiPw').textContent.trim();
+    const getSsid = () => document.getElementById('wifiSsid').textContent.trim();
+    if (copyBtn) copyBtn.addEventListener('click', () => {
+      const done = () => {
+        copyBtn.innerHTML = tr('g_copied', 'Kopiert ✓');
+        setTimeout(() => { copyBtn.innerHTML = tr('g_copy', 'Passwort kopieren'); }, 2000);
+      };
+      const pw = getPw();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pw).then(done).catch(fallback);
+      } else { fallback(); }
+      function fallback(){
+        const ta = document.createElement('textarea'); ta.value = pw; document.body.appendChild(ta);
+        ta.select(); try { document.execCommand('copy'); done(); } catch(e){} ta.remove();
       }
     });
-  });
+    if (qrBtn && qrWrap) qrBtn.addEventListener('click', () => {
+      const opening = qrWrap.hidden;
+      qrWrap.hidden = !opening;
+      if (opening && window.QRCode) {
+        const esc = s => s.replace(/([\\;,:"])/g, '\\$1');
+        const box = qrWrap.querySelector('.qr-box');
+        box.innerHTML = '';
+        new QRCode(box, { text: 'WIFI:T:WPA;S:' + esc(getSsid()) + ';P:' + esc(getPw()) + ';;', width: 150, height: 150, correctLevel: QRCode.CorrectLevel.M });
+      }
+    });
+  })();
+
+  /* ---------- Drucken: alle Bereiche aufklappen ---------- */
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
 
   /* ---------- Bearbeitungsmodus ---------- */
   const editToggle = document.getElementById('editToggle');
   const saveBtn = document.getElementById('saveBtn');
   const editToolbar = document.querySelector('.edit-toolbar');
-  const editableSelector = 'main h2, main h3, main p, main li span, main li a, main details summary, main .content p, main .content li, main .callout p, main .callout h3, main .step-body > p, main .note-box, main .gallery-caption, footer';
+  const editableSelector = 'main h2, main h3, main p, main li span, main li a, main details summary, main .content p, main .content li, main .callout p, main .callout h3, main .step-body > p, main .note-box, main .gallery-caption, main .g-card dd, footer';
   let editing = false;
 
   if (new URLSearchParams(window.location.search).get('edit') === '1') {
