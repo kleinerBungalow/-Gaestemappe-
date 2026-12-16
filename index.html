@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digitale Gästemappe – Kleiner Bungalow</title>
-<meta name="description" content="Digitale Gästemappe für den Kleinen Bungalow: Anreise, WLAN, Fernseher, Mobilität, Karte, Ausflugstipps, Beherbergungssteuer und Check-out – auf Deutsch, Englisch und Niederländisch.">
+<meta name="description" content="Digitale Gästemappe für den Kleinen Bungalow: Anreise, WLAN, Fernseher, Mobilität, Karte, Ausflugstipps und Check-out – auf Deutsch, Englisch und Niederländisch.">
 <meta property="og:title" content="Digitale Gästemappe – Kleiner Bungalow">
 <meta property="og:description" content="Alles, was du für deinen Aufenthalt wissen musst – von der Ankunft bis zur Abreise, an einem Ort gesammelt.">
 <meta property="og:image" content="https://kleinerbungalow.github.io/-Gaestemappe-/images/skizze.jpg">
@@ -275,6 +275,10 @@
   .fact-list small{display:block; font-weight:400; color:#7a7f6c; font-size:.8rem;}
 
   .season{margin:18px 0 0;}
+  .tv-steps{list-style:none; counter-reset:tv; margin:0; padding:0;}
+  .tv-steps li{counter-increment:tv; position:relative; padding:11px 0 11px 40px; border-top:1px solid var(--line); color:#3a4033; font-size:.94rem;}
+  .tv-steps li:first-child{border-top:none;}
+  .tv-steps li::before{content:counter(tv); position:absolute; left:0; top:11px; width:24px; height:24px; border-radius:50%; border:1px solid var(--forest); color:var(--forest); font-size:.8rem; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; box-sizing:border-box;}
   .phase-intro{margin:14px 0 0; color:#3a4033; font-size:1rem;}
   .poi-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
   .poi-chip{font:inherit; font-size:.82rem; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--forest-deep); border-radius:999px; padding:6px 13px;}
@@ -538,52 +542,16 @@
     </div>
   </div>
 
-  <div class="step" id="technik">
-    <div class="step-num" aria-hidden="true">🔧</div>
+  <div class="step" id="fernseher">
+    <div class="step-num" aria-hidden="true">📺</div>
     <div class="step-body">
-      <h2 data-i18n="s6_title">Haustechnik</h2>
-      <p data-i18n="s6_intro">Bitte gehe verantwortungsvoll mit Wasser, Strom und Heizung um. Lüfte effektiv, mindestens zweimal täglich stoßlüften (alle Fenster ganz öffnen), und schalte Licht und Geräte aus, wenn sie nicht benötigt werden.</p>
-      <details>
-        <summary data-i18n="s6_d1_summary">Heizung</summary>
-        <div class="content">
-          <p data-i18n="s6_d1_text">Die Temperatur kann über die Thermostate verstellt werden. Fenster beim Heizen geschlossen halten.</p>
-        </div>
-      </details>
-      <details>
-        <summary data-i18n="s5_title">Fernseher</summary>
-        <div class="content">
-          <ol>
-            <li data-i18n="s5_short_li1">Mit der Power-Taste einschalten und die waipu.tv App öffnen (unter „Apps" auf dem Startbildschirm, mit OK öffnen)</li>
-            <li data-i18n="s5_short_li2">Unter „Live TV" einen Sender wählen (z. B. ARD, ZDF, RTL) und mit OK starten – Sender wechseln mit der runden Taste links/rechts</li>
-            <li data-i18n="s5_short_li3">Streaming (Netflix, YouTube &amp; Co.): Home-Taste drücken → App auswählen → mit eigenem Account anmelden</li>
-            <li data-i18n="s5_short_li4">Lautstärke mit +/–, Ausschalten über die Power-Taste</li>
-          </ol>
-        </div>
-      </details>
-      <details>
-        <summary data-i18n="s6_d2_summary">Spülmaschine</summary>
-        <div class="content">
-          <p data-i18n="s6_d2_text">Spülmaschinenpulver und Klarspüler findest du unter der Spüle.</p>
-        </div>
-      </details>
-      <details>
-        <summary data-i18n="s6_d3_summary">Kaffeemaschine</summary>
-        <div class="content">
-          <p data-i18n="s6_d3_text">Es gibt eine Nespresso-Maschine und eine Filtermaschine in den Schubladen unter dem Backofen. Kapseln und Pulver findest du dort ebenfalls.</p>
-        </div>
-      </details>
-      <details>
-        <summary data-i18n="s6_d3b_summary">Mikrowelle</summary>
-        <div class="content">
-          <p data-i18n="s6_d3b_text">Die Mikrowelle befindet sich im Schrank über dem Backofen.</p>
-        </div>
-      </details>
-      <details>
-        <summary data-i18n="s6_d4_summary">Bügeleisen</summary>
-        <div class="content">
-          <p data-i18n="s6_d4_text">Ein Bügeleisen findest du im Schrank neben dem Waschbecken, das Bügelbrett an der Tür.</p>
-        </div>
-      </details>
+      <h2 data-i18n="s5_title">Fernseher</h2>
+      <ol class="tv-steps">
+        <li data-i18n="s5_short_li1">Mit der Power-Taste einschalten und die waipu.tv App öffnen (unter „Apps" auf dem Startbildschirm, mit OK öffnen)</li>
+        <li data-i18n="s5_short_li2">Unter „Live TV" einen Sender wählen (z. B. ARD, ZDF, RTL) und mit OK starten – Sender wechseln mit der runden Taste links/rechts</li>
+        <li data-i18n="s5_short_li3">Streaming (Netflix, YouTube &amp; Co.): Home-Taste drücken → App auswählen → mit eigenem Account anmelden</li>
+        <li data-i18n="s5_short_li4">Lautstärke mit +/–, Ausschalten über die Power-Taste</li>
+      </ol>
     </div>
   </div>
 
@@ -714,6 +682,7 @@
             <li data-i18n="s13_d1_li2">Müll in die entsprechenden Tonnen bringen</li>
             <li data-i18n="s13_d1_li3">Fenster und Türen schließen</li>
             <li data-i18n="s13_d1_li4">Benutzte Handtücher im Bad in den Wäschekorb</li>
+            <li data-i18n="s13_d1_li8">Beherbergungssteuer hinterlegen</li>
             <li data-i18n="s13_d1_li5">Schlüssel in den Schlüsselkasten</li>
           </ol>
         </div>
@@ -722,21 +691,6 @@
         <h3 data-i18n="s13_callout_title">Wie war dein Aufenthalt?</h3>
         <p data-i18n="s13_callout_text">Wir freuen uns immer über dein Feedback und eine ehrliche Bewertung – schreib uns gerne direkt oder hinterlasse eine Nachricht auf <a href="https://www.instagram.com/kleiner.bungalow" target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
-    </div>
-  </div>
-
-  <div class="step" id="steuer">
-    <div class="step-num" aria-hidden="true">🧾</div>
-    <div class="step-body">
-      <h2 data-i18n="s12_title">Beherbergungssteuer</h2>
-      <p data-i18n="s12_intro">Die Stadt Münster erhebt auf Übernachtungen eine Beherbergungssteuer in Höhe von <strong>4,5&nbsp;% des Übernachtungspreises</strong>. Sie wird vor Ort abgerechnet.</p>
-      <details>
-        <summary data-i18n="s12_d1_summary">Wer zahlt die Steuer?</summary>
-        <div class="content">
-          <p data-i18n="s12_d1_text">Sie gilt für alle touristischen Übernachtungen und ist vom Gast zu bezahlen.</p>
-        </div>
-      </details>
-      <div class="note-box" data-i18n="s12_note">Die genaue Endabrechnung findest du auf dem Tisch in der Unterkunft. Bitte hinterlege das Geld bar oder sende es via PayPal.</div>
     </div>
   </div>
 
@@ -1083,6 +1037,7 @@
       s10_title:"Our favourite places in Münster", s10_intro:"Tap a place to see it on the map.",
       s11_intro:"The famous \u201c100 Castles Route\u201d passes just 100 metres from the bungalow – here are a few ideas for every taste.",
       s11_more:'More inspiration: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore Münster magazine with 75 tips</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Day trips in the Münsterland</a>',
+      s13_d1_li8:"Leave the accommodation tax",
       footer_text:"Kleiner Bungalow – Guest house in Münster-Wolbeck"
     },
     nl: {
@@ -1292,6 +1247,7 @@
       s10_title:"Onze favoriete plekken in Münster", s10_intro:"Tik op een plek om hem op de kaart te zien.",
       s11_intro:"De beroemde \u2018100-kastelenroute\u2019 loopt op maar 100 meter van de bungalow – hier een paar ideeën voor elk wat wils.",
       s11_more:'Meer inspiratie: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore-Münster-magazine met 75 tips</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Uitjes in het Münsterland</a>',
+      s13_d1_li8:"Toeristenbelasting achterlaten",
       footer_text:"Kleine Bungalow – Gastenverblijf in Münster-Wolbeck"
     }
   };
