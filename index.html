@@ -237,17 +237,13 @@
 
   .glance{scroll-margin-top:64px;}
   .glance-title{font-size:1.5rem; margin-bottom:16px;}
-  .glance-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+  .glance-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
   .g-card{background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 18px 16px; scroll-margin-top:70px;}
   .g-wide{grid-column:1/-1;}
   .g-head{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
   .g-ico{font-size:1.2rem; line-height:1;}
   .g-card h3{font-size:1.05rem; margin:0;}
   .g-card p{margin:0 0 6px; font-size:.92rem; color:#3a4033;}
-  .g-wifi{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:4px 0 14px;}
-  .g-wifi dt{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:#7a7f6c;}
-  .g-wifi dd{margin:2px 0 0; font-size:1.05rem; font-weight:600; color:var(--forest-deep); overflow-wrap:anywhere;}
-  @media (max-width:420px){ .g-wifi{grid-template-columns:1fr;} }
   .g-actions{display:flex; gap:8px; flex-wrap:wrap;}
   .g-btn{font:inherit; font-size:.85rem; font-weight:500; cursor:pointer; border:1px solid var(--forest);
     background:var(--forest); color:#fff; border-radius:999px; padding:8px 16px;}
@@ -356,6 +352,11 @@
         <p data-i18n="g_key_text">Links neben der Haustür. Den PIN bekommst du am Abend vor der Anreise.</p>
       </div>
 
+      <div class="g-card">
+        <div class="g-head"><span class="g-ico" aria-hidden="true">📶</span><h3 data-i18n="g_wifi">WLAN</h3></div>
+        <p data-i18n="g_wifi_text">Netzwerk „Kleiner Bungalow“. Passwort und QR-Code zum Verbinden findest du auf der Karte im Bungalow.</p>
+      </div>
+
     </div>
   </section>
 
@@ -364,13 +365,10 @@
     <div class="step-num" aria-hidden="true">🚗</div>
     <div class="step-body">
       <h2 data-i18n="s1_title">Anreise &amp; Zugang</h2>
-      <p data-i18n="s1_intro">Der Bungalow befindet sich am Ende einer Sackgasse auf der linken Seite. Er liegt etwas zurück, rechts neben Hausnummer 46. Die Schlüsselbox befindet sich links neben der Haustür.</p>
+      <p data-i18n="s1_intro">Der Bungalow befindet sich am Ende einer Sackgasse auf der linken Seite. Er liegt etwas zurück, rechts neben Hausnummer 46.</p>
       <ul class="fact-list">
-        <li><span data-i18n="s1_fl_adresse">Adresse</span><span>Hamsens Busch 46a, 48167 Münster</span></li>
         <li><span data-i18n="s1_fl_auto">Anreise mit dem Auto</span><span data-i18n="s1_ph_auto">Parkmöglichkeiten befinden sich direkt an der Unterkunft bzw. in der näheren Umgebung.</span></li>
         <li><span data-i18n="s1_fl_oepnv">Anreise mit ÖPNV</span><span data-i18n="s1_ph_oepnv">Linie 8 bis Wolbeck Schulzentrum</span></li>
-        <li><span data-i18n="s1_fl_code">Zugangscode / Schlüsselbox</span><span data-i18n="s1_ph_code">Der Pin wird am Abend vor der Anreise übermittelt.</span></li>
-        <li><span data-i18n="s1_fl_checkin">Check-in</span><span data-i18n="s1_ph_checkin">ab 16:00 Uhr</span></li>
       </ul>
     </div>
   </div>
@@ -406,7 +404,7 @@
       </ul>
       <div class="gallery">
         <div class="gallery-track" id="unterkunftGallery">
-          <div class="gallery-slide" data-room="am_aussen"><img src="images/skizze.jpg" width="961" height="1251" alt="Architekturskizze des Kleinen Bungalow"></div>
+          <div class="gallery-slide" data-room="am_aussen"><img src="images/skizze.jpg" width="961" height="1251" alt="Architekturskizze des Kleinen Bungalow"><div class="gallery-caption" data-i18n="am_aussen">Außenbereich</div></div>
           <div class="gallery-slide" data-room="am_ess"><img src="images/esszimmer.jpg" width="1350" height="1800" alt="Esszimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_1">Esszimmer</div></div>
           <div class="gallery-slide" data-room="am_wohn"><img src="images/wohnzimmer.jpg" width="1800" height="1350" alt="Wohnzimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_2">Wohnzimmer</div></div>
           <div class="gallery-slide" data-room="am_kueche"><img src="images/kueche.jpg" width="1350" height="1800" alt="Küche" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_3">Küche</div></div>
@@ -513,28 +511,22 @@
     var old=box.querySelector('.am-tabs'); if(old) old.remove();
     var rooms=Array.prototype.slice.call(box.querySelectorAll('.am-room'));
     if(!rooms.length) return;
-    var tabs=document.createElement('div'); tabs.className='am-tabs';
-    box.insertBefore(tabs, rooms[0]);
-    var btns=rooms.map(function(r){
-      var h=r.querySelector('h4'), b=document.createElement('button');
-      b.type='button'; b.className='am-tab';
-      b.setAttribute('data-i18n', h.getAttribute('data-i18n')); b.innerHTML=h.innerHTML;
-      b.addEventListener('click', function(){ show(r.getAttribute('data-room')); });
-      tabs.appendChild(b); return b;
-    });
+    var title=box.querySelector('h3');
+    // Die Ausstattung folgt dem Bild, das gerade in der Galerie zu sehen ist
     function show(key){
-      rooms.forEach(function(r,i){ var on=r.getAttribute('data-room')===key; r.hidden=!on; btns[i].classList.toggle('active',on); });
+      var any=false;
+      rooms.forEach(function(r){ var on=r.getAttribute('data-room')===key; r.hidden=!on; if(on) any=true; });
+      if(title) title.hidden=!any;
     }
-    show(rooms[0].getAttribute('data-room'));
-    // Beim Wischen durch die Galerie springt der passende Raum-Reiter mit
     var slides=Array.prototype.slice.call(track.children), tick=false;
+    show(slides[0].getAttribute('data-room'));
     track.addEventListener('scroll', function(){
       if(tick) return; tick=true;
       requestAnimationFrame(function(){
         tick=false;
         var c=track.scrollLeft+track.clientWidth/2, best=0, bd=1e9;
         slides.forEach(function(s,i){ var d=Math.abs(s.offsetLeft+s.offsetWidth/2-c); if(d<bd){bd=d;best=i;} });
-        var k=slides[best].getAttribute('data-room'); if(k) show(k);
+        show(slides[best].getAttribute('data-room'));
       });
     });
   })();
@@ -588,7 +580,7 @@
   <p class="phase-intro" data-i18n="s10_wolbeck">Der Kleine Bungalow liegt im historischen Stadtteil Wolbeck mit ländlichem Charme – bekannt für den Drostenhof, den Wald „Wolbecker Tiergarten", traditionelle Gastronomie sowie zahlreiche Rad- und Wanderwege entlang der Werse und durch das Münsterland. Gleichzeitig bist du in 20&nbsp;Minuten in der Münsteraner Innenstadt.</p>
 
   <!-- Diesen Kasten je nach Jahreszeit austauschen -->
-  <div class="note-box season" data-i18n="season_text"><strong>Gerade aktuell:</strong> Im Advent locken Münsters Weihnachtsmärkte rund um Lambertikirche, Rathaus-Innenhof und Kiepenkerl. Alle Infos, Standorte und Öffnungszeiten findest du auf der <a href="https://www.stadt-muenster.de/weihnachten/startseite" target="_blank" rel="noopener">Weihnachtsmarkt-Seite der Stadt Münster</a>.</div>
+  <div class="note-box season" data-i18n="season_text"><strong>Gerade aktuell:</strong> Im Winter lohnt sich ein Spaziergang durch den Wolbecker Tiergarten, gleich bei dir um die Ecke. An grauen Tagen locken Münsters Museen, zum Beispiel das LWL-Museum für Kunst und Kultur am Domplatz. Eine Übersicht findest du auf der <a href="https://www.stadt-muenster.de/tourismus/kunst-kultur/museen" target="_blank" rel="noopener">Museumsseite der Stadt Münster</a>.</div>
 
   <div class="step" id="karte">
     <div class="step-num" aria-hidden="true">🗺️</div>
@@ -682,7 +674,7 @@
             <li data-i18n="s13_d1_li2">Müll in die entsprechenden Tonnen bringen</li>
             <li data-i18n="s13_d1_li3">Fenster und Türen schließen</li>
             <li data-i18n="s13_d1_li4">Benutzte Handtücher im Bad in den Wäschekorb</li>
-            <li data-i18n="s13_d1_li8">Beherbergungssteuer hinterlegen</li>
+            <li data-i18n="s13_d1_li8">Beherbergungssteuer hinterlegen: Die Stadt Münster erhebt 4,5&nbsp;% des Übernachtungspreises. Deinen Betrag findest du auf der Karte im Bungalow. Lege ihn bitte bar auf den Tisch oder sende ihn per PayPal, der QR-Code dafür ist auf der Rückseite der Karte.</li>
             <li data-i18n="s13_d1_li5">Schlüssel in den Schlüsselkasten</li>
           </ol>
         </div>
@@ -837,11 +829,9 @@
       nav_technik:"House Facilities", nav_muell:"Waste Sorting", nav_sicherheit:"Safety",
       nav_einkaufen:"Shopping", nav_karte:"Map", nav_ausfluege:"Activities", nav_steuer:"Accommodation Tax",
       nav_checkout:"Check-out", nav_kontakt:"Contact",
-      s1_title:"Arrival & Access", s1_intro:"The bungalow is located at the end of a cul-de-sac on the left-hand side. It sits a bit further back, right next to house number 46. The key box is located to the left of the front door.",
-      s1_fl_adresse:"Address", s1_fl_auto:"Arrival by car", s1_ph_auto:"Parking is available directly at the accommodation or nearby.",
+      s1_title:"Arrival & Access", s1_intro:"The bungalow is located at the end of a cul-de-sac on the left-hand side. It sits a bit further back, right next to house number 46.",
+      s1_fl_auto:"Arrival by car", s1_ph_auto:"Parking is available directly at the accommodation or nearby.",
       s1_fl_oepnv:"Arrival by public transport", s1_ph_oepnv:"Bus line 8 to Wolbeck Schulzentrum",
-      s1_fl_code:"Access code / key box", s1_ph_code:"The PIN will be sent to you the evening before arrival.",
-      s1_fl_checkin:"Check-in", s1_ph_checkin:"from 4:00 PM",
       s2_title:"Accommodation Information",
       s2_intro:"The Kleiner Bungalow offers around 70 m² of space for up to four guests: a separate bedroom, a bright living room with a sleeping area, a sociable dining area in the entrance hall, a fully equipped kitchen, a modern bathroom, and your own small garden area.",
       s2_fl_schluessel:"Key", s2_ph_schluessel:"The key box is located to the left of the front door",
@@ -919,9 +909,6 @@
       s3_fl_rad:"Bike rental", s3_ph_rad:"[Insert rental station & distance]",
       s3_fl_park:"Parking", s3_ph_park:"Parking options in Münster",
       s3_fl_taxi:"Taxi / ride service", s3_ph_taxi:"0251 60011",
-      s4_title:"WiFi", s4_fl_ssid:"Network name (SSID)", s4_ph_ssid:"Kleiner Bungalow",
-      s4_fl_pw:"Password", s4_ph_pw:"HamsensBusch46a",
-      s4_text:"If you have any problems, just let us know.",
       s5_title:"TV", s5_short_li1:"Turn on using the power button and open the waipu.tv app (under \u201cApps\u201d on the home screen, open with OK)",
       s5_short_li2:"Under \u201cLive TV\u201d select a channel (e.g. ARD, ZDF, RTL) and start it with OK – switch channels using the round button, left/right",
       s5_short_li3:"Streaming (Netflix, YouTube & more): press the Home button → select the app → sign in with your own account",
@@ -965,11 +952,6 @@
       s11_intro:"The famous \u201c100 Castles Route\u201d passes just 100 metres from the bungalow – here are a few ideas for every taste. For more inspiration, check the official <a href=\"https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/\" target=\"_blank\" rel=\"noopener\">Explore Münster magazine with 75 tips</a>. Also explore the <a href=\"https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf\" target=\"_blank\" rel=\"noopener\">Münsterland region and all its excursion destinations</a>.",
       tag_paare:"Couples", tag_familien:"Families", tag_wanderer:"Hikers", tag_radfahrer:"Cyclists",
       tag_entspannung:"Relaxation", tag_kultur:"Culture", tag_wolbeck:"Wolbeck", tag_wassersport:"Water Sports", tag_veranstaltungen:"Events Calendar",
-      s12_title:"Accommodation Tax",
-      s12_intro:"The City of Münster levies an accommodation tax of <strong>4.5% of the overnight rate</strong>. It is settled on site.",
-      s12_d1_summary:"Who pays the tax?",
-      s12_d1_text:"It applies to all tourist overnight stays and is payable by the guest.",
-      s12_note:"You'll find the exact final invoice on the table in the accommodation. Please settle it in cash or send it via PayPal.",
       s13_title:"Check-out",
       s13_intro:"Check-out is until 11:00 AM. To make sure everything runs smoothly, we kindly ask you to:",
       s13_d1_summary:"Checklist before departure",
@@ -986,13 +968,13 @@
       s14_closing:"We wish you a relaxing stay at the Kleiner Bungalow!",
       nav_blick:"At a glance", nav_ankommen:"Arrive", nav_wohnen:"Your stay", nav_entdecken:"Explore", nav_abreisen:"Departure", nav_hilfe:"Help & contact",
       ph_ankommen:"Arrive", ph_wohnen:"Your stay", ph_entdecken:"Explore", ph_abreisen:"Departure", ph_hilfe:"Help & contact",
-      g_title:"At a glance", g_copy:"Copy password", g_copied:"Copied ✓", g_qr:"QR code to connect",
-      g_qr_hint:"Scan with your phone camera to join the WiFi.",
+      g_title:"At a glance",
       g_times:"Arrival & departure", g_checkin:"Check-in from <strong>4:00 PM</strong>", g_checkout:"Check-out by <strong>11:00 AM</strong>",
       g_key:"Key box", g_key_text:"To the left of the front door. You'll receive the PIN the evening before arrival.",
       g_route:"Directions", g_route_link:"Open route in Google Maps ↗",
+      g_wifi:"WiFi", g_wifi_text:"Network “Kleiner Bungalow”. You'll find the password and a QR code to connect on the card in the bungalow.",
       g_help:"Emergency", g_help_text:"Fire brigade & ambulance <strong>112</strong> · Police <strong>110</strong>", g_help_link:"All contacts & help →",
-      season_text:'<strong>Right now:</strong> During Advent, Münster\'s Christmas markets around St. Lambert\'s Church, the town hall courtyard and the Kiepenkerl are well worth a visit. Locations and opening hours are on the <a href="https://www.stadt-muenster.de/weihnachten/startseite" target="_blank" rel="noopener">City of Münster Christmas market page</a>.',
+      season_text:'<strong>Right now:</strong> In winter, a walk through the Wolbecker Tiergarten forest, just around the corner, is well worth it. On grey days, Münster\'s museums are a great option, such as the LWL Museum of Art and Culture on Domplatz. You\'ll find an overview on the <a href="https://www.stadt-muenster.de/tourismus/kunst-kultur/museen" target="_blank" rel="noopener">City of Münster museum page</a>.',
       sos_btn:"Help",
       s14_title:"Help, Emergencies & Contact", s14_fl_tel:"Phone (emergency)",
       s7_fl_gelb:"Plastic & packaging",
@@ -1037,7 +1019,7 @@
       s10_title:"Our favourite places in Münster", s10_intro:"Tap a place to see it on the map.",
       s11_intro:"The famous \u201c100 Castles Route\u201d passes just 100 metres from the bungalow – here are a few ideas for every taste.",
       s11_more:'More inspiration: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore Münster magazine with 75 tips</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Day trips in the Münsterland</a>',
-      s13_d1_li8:"Leave the accommodation tax",
+      s13_d1_li8:"Leave the accommodation tax: the City of Münster charges 4.5% of the overnight rate. You'll find your amount on the card in the bungalow. Please leave it in cash on the table or send it via PayPal – the QR code is on the back of the card.",
       footer_text:"Kleiner Bungalow – Guest house in Münster-Wolbeck"
     },
     nl: {
@@ -1047,11 +1029,9 @@
       nav_technik:"Huistechniek", nav_muell:"Afvalscheiding", nav_sicherheit:"Veiligheid",
       nav_einkaufen:"Boodschappen", nav_karte:"Kaart", nav_ausfluege:"Uitjes", nav_steuer:"Toeristenbelasting",
       nav_checkout:"Check-out", nav_kontakt:"Contact",
-      s1_title:"Aankomst & Toegang", s1_intro:"De bungalow ligt aan het einde van een doodlopende straat aan de linkerkant. Hij staat iets naar achteren, rechts naast huisnummer 46. De sleutelkluis bevindt zich links naast de voordeur.",
-      s1_fl_adresse:"Adres", s1_fl_auto:"Aankomst met de auto", s1_ph_auto:"Parkeergelegenheid is direct bij de accommodatie of in de directe omgeving aanwezig.",
+      s1_title:"Aankomst & Toegang", s1_intro:"De bungalow ligt aan het einde van een doodlopende straat aan de linkerkant. Hij staat iets naar achteren, rechts naast huisnummer 46.",
+      s1_fl_auto:"Aankomst met de auto", s1_ph_auto:"Parkeergelegenheid is direct bij de accommodatie of in de directe omgeving aanwezig.",
       s1_fl_oepnv:"Aankomst met openbaar vervoer", s1_ph_oepnv:"Buslijn 8 tot Wolbeck Schulzentrum",
-      s1_fl_code:"Toegangscode / sleutelkluis", s1_ph_code:"De pincode wordt de avond voor aankomst doorgestuurd.",
-      s1_fl_checkin:"Check-in", s1_ph_checkin:"vanaf 16:00 uur",
       s2_title:"Informatie over de accommodatie",
       s2_intro:"De Kleine Bungalow biedt op ongeveer 70 m² ruimte voor maximaal vier personen: een aparte slaapkamer, een lichte woonkamer met slaapgedeelte, een gezellige eethoek in de entree, een volledig uitgeruste keuken, een moderne badkamer en een eigen kleine tuin.",
       s2_fl_schluessel:"Sleutel", s2_ph_schluessel:"De sleutelkluis bevindt zich links naast de voordeur",
@@ -1129,9 +1109,6 @@
       s3_fl_rad:"Fietsverhuur", s3_ph_rad:"[Verhuurstation & afstand invullen]",
       s3_fl_park:"Parkeermogelijkheid", s3_ph_park:"Parkeermogelijkheden in Münster",
       s3_fl_taxi:"Taxi / ritservice", s3_ph_taxi:"0251 60011",
-      s4_title:"WiFi", s4_fl_ssid:"Netwerknaam (SSID)", s4_ph_ssid:"Kleiner Bungalow",
-      s4_fl_pw:"Wachtwoord", s4_ph_pw:"HamsensBusch46a",
-      s4_text:"Bij problemen kun je ons altijd even laten weten.",
       s5_title:"Televisie", s5_short_li1:"Inschakelen met de aan/uit-knop en de waipu.tv app openen (onder \u201eApps\u201c op het startscherm, openen met OK)",
       s5_short_li2:"Onder \u201eLive TV\u201c een zender kiezen (bijv. ARD, ZDF, RTL) en starten met OK – zender wisselen met de ronde knop, links/rechts",
       s5_short_li3:"Streaming (Netflix, YouTube & meer): Home-knop indrukken → app selecteren → inloggen met eigen account",
@@ -1175,11 +1152,6 @@
       s11_intro:"De beroemde \u2018100-kastelenroute\u2019 loopt op maar 100 meter van de bungalow – hier een paar ideeën voor elk wat wils. Meer inspiratie vind je in het officiële <a href=\"https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/\" target=\"_blank\" rel=\"noopener\">Explore-Münster-magazine met 75 tips</a>. Ontdek ook het <a href=\"https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf\" target=\"_blank\" rel=\"noopener\">Münsterland met al zijn uitjes</a>.",
       tag_paare:"Stellen", tag_familien:"Gezinnen", tag_wanderer:"Wandelaars", tag_radfahrer:"Fietsers",
       tag_entspannung:"Ontspanning", tag_kultur:"Cultuur", tag_wolbeck:"Wolbeck", tag_wassersport:"Watersport", tag_veranstaltungen:"Evenementenkalender",
-      s12_title:"Toeristenbelasting",
-      s12_intro:"De stad Münster heft een toeristenbelasting van <strong>4,5% van de overnachtingsprijs</strong>. Deze wordt ter plaatse afgerekend.",
-      s12_d1_summary:"Wie betaalt de belasting?",
-      s12_d1_text:"Deze geldt voor alle toeristische overnachtingen en wordt door de gast betaald.",
-      s12_note:"De exacte eindafrekening vind je op tafel in de accommodatie. Betaal deze contant of via PayPal.",
       s13_title:"Check-out",
       s13_intro:"Check-out is tot 11:00 uur. Om alles soepel te laten verlopen, vragen we je het volgende:",
       s13_d1_summary:"Checklist voor vertrek",
@@ -1196,13 +1168,13 @@
       s14_closing:"We wensen je een heerlijk verblijf in de Kleine Bungalow!",
       nav_blick:"In één oogopslag", nav_ankommen:"Aankomst", nav_wohnen:"Verblijf", nav_entdecken:"Ontdekken", nav_abreisen:"Vertrek", nav_hilfe:"Hulp & contact",
       ph_ankommen:"Aankomst", ph_wohnen:"Verblijf", ph_entdecken:"Ontdekken", ph_abreisen:"Vertrek", ph_hilfe:"Hulp & contact",
-      g_title:"In één oogopslag", g_copy:"Wachtwoord kopiëren", g_copied:"Gekopieerd ✓", g_qr:"QR-code om te verbinden",
-      g_qr_hint:"Scan met de camera van je telefoon en je bent verbonden met de wifi.",
+      g_title:"In één oogopslag",
       g_times:"Aankomst & vertrek", g_checkin:"Inchecken vanaf <strong>16:00 uur</strong>", g_checkout:"Uitchecken tot <strong>11:00 uur</strong>",
       g_key:"Sleutelkluis", g_key_text:"Links naast de voordeur. De pincode ontvang je de avond voor aankomst.",
       g_route:"Route", g_route_link:"Route openen in Google Maps ↗",
+      g_wifi:"Wifi", g_wifi_text:"Netwerk „Kleiner Bungalow”. Het wachtwoord en een QR-code om te verbinden vind je op de kaart in de bungalow.",
       g_help:"Noodgeval", g_help_text:"Brandweer & ambulance <strong>112</strong> · Politie <strong>110</strong>", g_help_link:"Alle contacten & hulp →",
-      season_text:'<strong>Nu actueel:</strong> In de adventstijd zijn de kerstmarkten van Münster rond de Lambertikerk, de binnenplaats van het stadhuis en de Kiepenkerl een bezoek waard. Locaties en openingstijden vind je op de <a href="https://www.stadt-muenster.de/weihnachten/startseite" target="_blank" rel="noopener">kerstmarktpagina van de stad Münster</a>.',
+      season_text:'<strong>Nu actueel:</strong> In de winter is een wandeling door het bos Wolbecker Tiergarten, vlak om de hoek, de moeite waard. Op grijze dagen zijn de musea van Münster een aanrader, zoals het LWL-Museum für Kunst und Kultur aan de Domplatz. Een overzicht vind je op de <a href="https://www.stadt-muenster.de/tourismus/kunst-kultur/museen" target="_blank" rel="noopener">museumpagina van de stad Münster</a>.',
       sos_btn:"Hulp",
       s14_title:"Hulp, noodgevallen & contact", s14_fl_tel:"Telefoon (noodgeval)",
       s7_fl_gelb:"Plastic & verpakkingen",
@@ -1247,7 +1219,7 @@
       s10_title:"Onze favoriete plekken in Münster", s10_intro:"Tik op een plek om hem op de kaart te zien.",
       s11_intro:"De beroemde \u2018100-kastelenroute\u2019 loopt op maar 100 meter van de bungalow – hier een paar ideeën voor elk wat wils.",
       s11_more:'Meer inspiratie: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore-Münster-magazine met 75 tips</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Uitjes in het Münsterland</a>',
-      s13_d1_li8:"Toeristenbelasting achterlaten",
+      s13_d1_li8:"Toeristenbelasting achterlaten: de stad Münster heft 4,5% van de overnachtingsprijs. Je bedrag staat op de kaart in de bungalow. Leg het contant op tafel of stuur het via PayPal – de QR-code staat op de achterkant van de kaart.",
       footer_text:"Kleine Bungalow – Gastenverblijf in Münster-Wolbeck"
     }
   };
@@ -1304,39 +1276,6 @@
   function tr(key, fallback){
     return (currentLang !== 'de' && translations[currentLang] && translations[currentLang][key]) || fallback;
   }
-
-  /* ---------- WLAN: Passwort kopieren & QR-Code ---------- */
-  (function(){
-    const copyBtn = document.getElementById('copyPw');
-    const qrBtn = document.getElementById('qrToggle');
-    const qrWrap = document.getElementById('wifiQr');
-    const getPw = () => document.getElementById('wifiPw').textContent.trim();
-    const getSsid = () => document.getElementById('wifiSsid').textContent.trim();
-    if (copyBtn) copyBtn.addEventListener('click', () => {
-      const done = () => {
-        copyBtn.innerHTML = tr('g_copied', 'Kopiert ✓');
-        setTimeout(() => { copyBtn.innerHTML = tr('g_copy', 'Passwort kopieren'); }, 2000);
-      };
-      const pw = getPw();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pw).then(done).catch(fallback);
-      } else { fallback(); }
-      function fallback(){
-        const ta = document.createElement('textarea'); ta.value = pw; document.body.appendChild(ta);
-        ta.select(); try { document.execCommand('copy'); done(); } catch(e){} ta.remove();
-      }
-    });
-    if (qrBtn && qrWrap) qrBtn.addEventListener('click', () => {
-      const opening = qrWrap.hidden;
-      qrWrap.hidden = !opening;
-      if (opening && window.QRCode) {
-        const esc = s => s.replace(/([\\;,:"])/g, '\\$1');
-        const box = qrWrap.querySelector('.qr-box');
-        box.innerHTML = '';
-        new QRCode(box, { text: 'WIFI:T:WPA;S:' + esc(getSsid()) + ';P:' + esc(getPw()) + ';;', width: 150, height: 150, correctLevel: QRCode.CorrectLevel.M });
-      }
-    });
-  })();
 
   /* ---------- Drucken: alle Bereiche aufklappen ---------- */
   window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
