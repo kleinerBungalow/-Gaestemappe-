@@ -276,10 +276,6 @@
   .tv-steps li:first-child{border-top:none;}
   .tv-steps li::before{content:counter(tv); position:absolute; left:0; top:11px; width:24px; height:24px; border-radius:50%; border:1px solid var(--forest); color:var(--forest); font-size:.8rem; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; box-sizing:border-box;}
   .phase-intro{margin:14px 0 0; color:#3a4033; font-size:1rem;}
-  .poi-chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
-  .poi-chip{font:inherit; font-size:.82rem; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--forest-deep); border-radius:999px; padding:6px 13px;}
-  .poi-chip:hover{border-color:var(--ochre);}
-  .poi-chip.active{background:var(--ochre); border-color:var(--ochre); color:#fff;}
   .more-inspo{margin-top:16px !important; font-size:.9rem;}
 
   .sos{position:fixed; left:16px; bottom:16px; z-index:55; display:inline-flex; gap:6px; align-items:center;
@@ -408,8 +404,9 @@
           <div class="gallery-slide" data-room="am_ess"><img src="images/esszimmer.jpg" width="1350" height="1800" alt="Esszimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_1">Esszimmer</div></div>
           <div class="gallery-slide" data-room="am_wohn"><img src="images/wohnzimmer.jpg" width="1800" height="1350" alt="Wohnzimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_2">Wohnzimmer</div></div>
           <div class="gallery-slide" data-room="am_kueche"><img src="images/kueche.jpg" width="1350" height="1800" alt="Küche" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_3">Küche</div></div>
-          <div class="gallery-slide" data-room="am_wschlaf"><img src="images/schlafbereich-wohnzimmer.jpg" width="1800" height="1350" alt="Schlafbereich Wohnzimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_4">Schlafbereich Wohnzimmer</div></div>
-          <div class="gallery-slide" data-room="am_schlaf"><img src="images/schlafzimmer.jpg" width="1800" height="1350" alt="Schlafzimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_5">Schlafzimmer</div></div>
+          <div class="gallery-slide" data-room="am_wschlaf"><img src="images/IMG_0914.jpeg" alt="Schlafbereich im Wohnzimmer mit zwei Einzelbetten" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_4">Schlafbereich Wohnzimmer · zwei Einzelbetten à 90 cm</div></div>
+          <div class="gallery-slide" data-room="am_wschlaf"><img src="images/IMG_0903.jpeg" alt="Schlafbereich im Wohnzimmer mit zusammengestellten Betten" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_4b">Schlafbereich Wohnzimmer · zusammengestellt 180 cm</div></div>
+          <div class="gallery-slide" data-room="am_schlaf"><img src="images/IMG_0907.jpeg" alt="Schlafzimmer mit Doppelbett" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_5">Schlafzimmer · Doppelbett 160 cm</div></div>
           <div class="gallery-slide" data-room="am_bad"><img src="images/badezimmer-1.jpg" width="1350" height="1800" alt="Badezimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_6">Badezimmer</div></div>
           <div class="gallery-slide" data-room="am_bad"><img src="images/badezimmer-2.jpg" width="1350" height="1800" alt="Badezimmer" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_7">Badezimmer</div></div>
           <div class="gallery-slide"><img src="images/IMG_0830.jpeg" width="1206" height="809" alt="Grundriss" loading="lazy"><div class="gallery-caption" data-i18n="s2_gallery_8">Grundriss</div></div>
@@ -586,8 +583,7 @@
     <div class="step-num" aria-hidden="true">🗺️</div>
     <div class="step-body">
       <h2 data-i18n="s10_title">Unsere Lieblingsorte in Münster</h2>
-      <p data-i18n="s10_intro">Tippe auf einen Ort, um ihn auf der Karte zu sehen.</p>
-      <div class="poi-chips" id="poiChips"></div>
+      <p data-i18n="s10_intro">Tippe auf einen Pin, um mehr über den Ort zu erfahren.</p>
       <div id="map"></div>
     </div>
   </div>
@@ -802,23 +798,8 @@
     markers.forEach(({marker, data}) => marker.setPopupContent(popupHtml(data, lang)));
   }
 
-  // Ortsbuttons über der Karte
-  (function(){
-    const wrap = document.getElementById('poiChips');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    pois.forEach((p, i) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'poi-chip'; b.textContent = p.title;
-      b.addEventListener('click', () => {
-        wrap.querySelectorAll('.poi-chip').forEach(x => x.classList.toggle('active', x === b));
-        if (!map || !markers[i]) return;
-        map.setView([p.lat, p.lng], i === 0 ? 15 : 14);
-        markers[i].marker.openPopup();
-      });
-      wrap.appendChild(b);
-    });
-  })();
+  // Beim Laden alle Lieblingsorte ins Bild holen
+  if (map && markers.length) map.fitBounds(L.featureGroup(markers.map(x => x.marker)).getBounds(), { padding: [30, 30] });
 
   /* ---------- Übersetzungen ---------- */
   const translations = {
@@ -841,7 +822,7 @@
       s2_fl_ruhezeiten:"Quiet hours", s2_ph_ruhezeiten:"from 10:00 PM to 7:00 AM",
       s2_fl_kinder:"Travel cot & high chair", s2_ph_kinder:"free of charge, on request",
       
-      s2_gallery_1:"Dining room", s2_gallery_2:"Living room", s2_gallery_3:"Kitchen", s2_gallery_4:"Sleeping area in the living room", s2_gallery_5:"Bedroom", s2_gallery_6:"Bathroom", s2_gallery_7:"Bathroom", s2_gallery_8:"Floor plan",
+      s2_gallery_1:"Dining room", s2_gallery_2:"Living room", s2_gallery_3:"Kitchen", s2_gallery_4:"Sleeping area in the living room · two single beds, 90 cm each", s2_gallery_4b:"Sleeping area in the living room · pushed together, 180 cm", s2_gallery_5:"Bedroom · double bed 160 cm", s2_gallery_6:"Bathroom", s2_gallery_7:"Bathroom", s2_gallery_8:"Floor plan",
       s3_title:"Getting Around (Bus Connections, Bike Rental, Parking)",
       s3_intro:"Here's how to get around comfortably during your stay:",
       s3_fl_bus:"Bus connection", s3_ph_bus:"Line 8 to Wolbeck Schulzentrum",
@@ -938,7 +919,6 @@
       s9_fl_waschsalon:"Launderette", s9_link_waschsalon:"Launderette towards the city centre",
       s9_fl_restaurant:"Restaurant tip", s9_ph_restaurant:"[Insert name / distance]",
       s10_title:"Interactive Map with Recommendations",
-      s10_intro:"Zoom and pan the map to discover our favourite spots nearby. Click a pin for more details.",
       s10_wolbeck:"The Kleiner Bungalow is located in the historic district of Wolbeck with its rural charm – known for the Drostenhof manor, the \u201cWolbecker Tiergarten\u201d forest, traditional restaurants, and numerous cycling and hiking trails along the Werse river and through the Münsterland. At the same time, you're just 20 minutes from Münster's city centre.",
       s10_note:"Tip: on your phone, pinch with two fingers to zoom the map.",
       poi_bungalow_desc:"Your home away from home", poi_tiergarten_desc:"Local recreation area with paths along the Angel river",
@@ -1016,7 +996,7 @@
       act_27:"Museums in Münster",
       act_28:"Discover Wolbeck – Drostenhof &amp; historic village centre",
       act_29:"Münster events calendar",
-      s10_title:"Our favourite places in Münster", s10_intro:"Tap a place to see it on the map.",
+      s10_title:"Our favourite places in Münster", s10_intro:"Tap a pin to find out more about the place.",
       s11_intro:"The famous \u201c100 Castles Route\u201d passes just 100 metres from the bungalow – here are a few ideas for every taste.",
       s11_more:'More inspiration: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore Münster magazine with 75 tips</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Day trips in the Münsterland</a>',
       s13_d1_li8:"Leave the accommodation tax: the City of Münster charges 4.5% of the overnight rate. You'll find your amount on the card in the bungalow. Please leave it in cash on the table or send it via PayPal – the QR code is on the back of the card.",
@@ -1041,7 +1021,7 @@
       s2_fl_ruhezeiten:"Rusttijden", s2_ph_ruhezeiten:"van 22:00 tot 7:00 uur",
       s2_fl_kinder:"Reisbedje & kinderstoel", s2_ph_kinder:"gratis, op aanvraag",
       
-      s2_gallery_1:"Eetkamer", s2_gallery_2:"Woonkamer", s2_gallery_3:"Keuken", s2_gallery_4:"Slaapgedeelte in de woonkamer", s2_gallery_5:"Slaapkamer", s2_gallery_6:"Badkamer", s2_gallery_7:"Badkamer", s2_gallery_8:"Plattegrond",
+      s2_gallery_1:"Eetkamer", s2_gallery_2:"Woonkamer", s2_gallery_3:"Keuken", s2_gallery_4:"Slaapgedeelte in de woonkamer · twee eenpersoonsbedden van 90 cm", s2_gallery_4b:"Slaapgedeelte in de woonkamer · tegen elkaar geschoven, 180 cm", s2_gallery_5:"Slaapkamer · tweepersoonsbed 160 cm", s2_gallery_6:"Badkamer", s2_gallery_7:"Badkamer", s2_gallery_8:"Plattegrond",
       s3_title:"Mobiliteit (Bus, Fietsverhuur, Parkeren)",
       s3_intro:"Zo kom je tijdens je verblijf gemakkelijk van A naar B:",
       s3_fl_bus:"Busverbinding", s3_ph_bus:"Lijn 8 tot Wolbeck Schulzentrum",
@@ -1138,7 +1118,6 @@
       s9_fl_waschsalon:"Wasserette", s9_link_waschsalon:"Wasserette richting centrum",
       s9_fl_restaurant:"Restauranttip", s9_ph_restaurant:"[Naam / afstand invullen]",
       s10_title:"Interactieve kaart met aanbevelingen",
-      s10_intro:"Zoom en verschuif de kaart om onze favoriete plekken in de omgeving te ontdekken. Klik op een pin voor meer info.",
       s10_wolbeck:"De Kleine Bungalow ligt in de historische wijk Wolbeck met landelijke charme – bekend voor het landhuis Drostenhof, het bos \u201eWolbecker Tiergarten\u201c, traditionele horeca en talrijke fiets- en wandelpaden langs de Werse en door het Münsterland. Tegelijkertijd ben je binnen 20 minuten in het centrum van Münster.",
       s10_note:"Tip: op je telefoon kun je met twee vingers in- en uitzoomen.",
       poi_bungalow_desc:"Jouw tijdelijke thuis", poi_tiergarten_desc:"Recreatiegebied met paden langs de rivier de Angel",
@@ -1216,7 +1195,7 @@
       act_27:"Musea in Münster",
       act_28:"Ontdek Wolbeck – Drostenhof &amp; historisch dorpscentrum",
       act_29:"Evenementenkalender Münster",
-      s10_title:"Onze favoriete plekken in Münster", s10_intro:"Tik op een plek om hem op de kaart te zien.",
+      s10_title:"Onze favoriete plekken in Münster", s10_intro:"Tik op een pin voor meer informatie over de plek.",
       s11_intro:"De beroemde \u2018100-kastelenroute\u2019 loopt op maar 100 meter van de bungalow – hier een paar ideeën voor elk wat wils.",
       s11_more:'Meer inspiratie: <a href="https://www.stadt-muenster.de/ms/tourismus/epaper-explore-muenster2026/" target="_blank" rel="noopener">Explore-Münster-magazine met 75 tips</a> · <a href="https://cdn.tomas-travel.com/germany/repository/GER00020060003633905/TBX00020010001917805/GER00020064447147616.pdf" target="_blank" rel="noopener">Uitjes in het Münsterland</a>',
       s13_d1_li8:"Toeristenbelasting achterlaten: de stad Münster heft 4,5% van de overnachtingsprijs. Je bedrag staat op de kaart in de bungalow. Leg het contant op tafel of stuur het via PayPal – de QR-code staat op de achterkant van de kaart.",
